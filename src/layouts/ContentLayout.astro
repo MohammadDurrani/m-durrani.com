@@ -1,0 +1,147 @@
+---
+import BaseLayout from './BaseLayout.astro'
+
+interface Props {
+  title: string
+  subtitle?: string
+  date?: string           // omit for software pages
+  tag?: string            // e.g. "Essay" | "Story" | "Screenplay" | "Blog" | "Software"
+  description?: string
+}
+
+const { title, subtitle, date, tag, description } = Astro.props
+
+// Format date e.g. "14 March 2026"
+const formattedDate = date
+  ? new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  : null
+---
+<BaseLayout title={`${title} — Mohammad Durrani`} description={description ?? subtitle}>
+  <div class="page">
+    <div class="noise"></div>
+    <div class="edge-l"></div>
+    <div class="edge-r"></div>
+
+    <!-- Accent lights in the upper portion only -->
+    <div class="accent-1"></div>
+    <div class="accent-2"></div>
+    <div class="accent-3"></div>
+
+    <div class="wrap">
+      <a href="/" class="back">← Mohammad Durrani</a>
+
+      <div class="post-meta">
+        {tag && <span class="tag">{tag}</span>}
+        {formattedDate && <span class="date">{formattedDate}</span>}
+      </div>
+
+      <h1 class="title">{title}</h1>
+      {subtitle && <p class="subtitle">{subtitle}</p>}
+      <div class="title-rule"></div>
+    </div>
+
+    <!-- Page body goes here. Wide images/embeds must break out of .wrap themselves. -->
+    <slot />
+
+    <div class="wrap">
+      <div class="post-footer">
+        <span class="pf-left">m-durrani.com</span>
+        <span class="pf-right"><a href="/">← back to index</a></span>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 0 48px;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+.back:hover { color: var(--gold); }
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.tag {
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dimmer);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+}
+.date {
+  font-family: 'Courier New', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--dimmer);
+}
+
+h1.title {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+.subtitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  opacity: 0.58;
+  margin-bottom: 40px;
+  max-width: 480px;
+}
+.title-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 48px;
+}
+
+/* Accent lights — fixed position, upper area only, never over content */
+.accent-1 {
+  position: absolute;
+  top: 0; right: -60px;
+  width: 380px; height: 280px;
+  background: radial-gradient(ellipse at 65% 30%, rgba(196,169,122,0.065) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+.accent-2 {
+  position: absolute;
+  top: 200px; left: 0;
+  width: 260px; height: 220px;
+  background: radial-gradient(ellipse at 0% 50%, rgba(196,169,122,0.032) 0%, transparent 62%);
+  pointer-events: none;
+  z-index: 0;
+}
+.accent-3 {
+  position: absolute;
+  top: 500px; right: 0;
+  width: 200px; height: 180px;
+  background: radial-gradient(ellipse at 100% 40%, rgba(220,210,195,0.022) 0%, transparent 58%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 768px) {
+  .accent-1, .accent-2, .accent-3 { opacity: 0.5; }
+}
+</style>

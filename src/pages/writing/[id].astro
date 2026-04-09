@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('writing');
+  return entries.map(entry => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<ContentLayout title={entry.data.title} subtitle={entry.data.subtitle} date={entry.data.date} tag={entry.data.tag}>
+  <div class="wrap">
+    <Content />
+  </div>
+</ContentLayout>

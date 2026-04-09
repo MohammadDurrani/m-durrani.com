@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Page not found">
+  <div class="error-page">
+    <span class="code">404</span>
+    <h1>Page not found</h1>
+    <p>This page doesn't exist or has been moved. It happens.</p>
+
+    <a href="/" class="back-link">← Go home</a>
+
+    <nav class="suggestions">
+      Looking for something? Try
+      <a href="/writing">writing</a>,
+      <a href="/software">software</a>, or
+      <a href="/blog">blog</a>.
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .error-page {
+    display: flex;
+    flex-direction: column;
+    padding: 6rem 0 4rem;
+    max-width: 480px;
+  }
+
+  .code {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.75rem;
+    line-height: 1.1;
+  }
+
+  p {
+    color: var(--color-muted);
+    margin: 0 0 2rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.4rem 0.75rem;
+    width: fit-content;
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .back-link:hover {
+    border-color: var(--color-text);
+  }
+
+  .suggestions {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .suggestions a {
+    color: var(--color-text);
+    text-underline-offset: 3px;
+  }
+</style>
