@@ -6,19 +6,13 @@ const writing = defineCollection({
   schema: z.object({
     title:    z.string(),
     subtitle: z.string().optional(),
-    date:     z.string(),                          // ISO: "2026-03-14"
-    tag:      z.enum(['Essay', 'Story', 'Screenplay']),
-    draft:    z.boolean().default(false),
-  }),
-})
-
-const blog = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: "./src/content/blog" }),
-  schema: z.object({
-    title:       z.string(),
     description: z.string().optional(),
-    date:        z.string(),
-    draft:       z.boolean().default(false),
+    date:     z.string(),                          // ISO: "2026-03-14"
+    tag:      z.enum(['Essay', 'Blog', 'Story']),
+    current:  z.boolean().default(false),
+    currentNote: z.string().optional(),
+    legacyBlogUrl: z.boolean().default(false),
+    draft:    z.boolean().default(false),
   }),
 })
 
@@ -29,8 +23,10 @@ const software = defineCollection({
     description: z.string(),
     github:      z.string().url().optional(),
     youtube:     z.string().optional(),            // just the video ID, not the full URL
+    current:     z.boolean().default(false),
+    currentNote: z.string().optional(),
     draft:       z.boolean().default(false),
   }),
 })
 
-export const collections = { writing, blog, software }
+export const collections = { writing, software }

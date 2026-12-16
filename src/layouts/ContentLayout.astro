@@ -1,11 +1,12 @@
 ---
 import BaseLayout from './BaseLayout.astro'
+import SiteFooter from '../components/SiteFooter.astro'
 
 interface Props {
   title: string
   subtitle?: string
   date?: string           // omit for software pages
-  tag?: string            // e.g. "Essay" | "Story" | "Screenplay" | "Blog" | "Software"
+  tag?: string            // e.g. "Essay" | "Story" | "Blog" | "Software"
   description?: string
 }
 
@@ -13,26 +14,17 @@ const { title, subtitle, date, tag, description } = Astro.props
 
 // Format date e.g. "14 March 2026"
 const formattedDate = date
-  ? new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  ? new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
   : null
 ---
 <BaseLayout title={`${title} — Mohammad Durrani`} description={description ?? subtitle}>
   <div class="page">
-    <div class="noise"></div>
-    <div class="edge-l"></div>
-    <div class="edge-r"></div>
-
-    <!-- Accent lights in the upper portion only -->
-    <div class="accent-1"></div>
-    <div class="accent-2"></div>
-    <div class="accent-3"></div>
-
     <div class="wrap">
       <a href="/" class="back">← Mohammad Durrani</a>
 
       <div class="post-meta">
         {tag && <span class="tag">{tag}</span>}
-        {formattedDate && <span class="date">{formattedDate}</span>}
+        {formattedDate && <time datetime={date} class="date">{formattedDate}</time>}
       </div>
 
       <h1 class="title">{title}</h1>
@@ -44,10 +36,7 @@ const formattedDate = date
     <slot />
 
     <div class="wrap">
-      <div class="post-footer">
-        <span class="pf-left">m-durrani.com</span>
-        <span class="pf-right"><a href="/">← back to index</a></span>
-      </div>
+      <SiteFooter showBackArrow />
     </div>
   </div>
 </BaseLayout>
@@ -66,7 +55,7 @@ const formattedDate = date
   text-transform: uppercase;
   transition: color 0.15s;
 }
-.back:hover { color: var(--gold); }
+.back:hover { color: var(--accent); }
 
 .post-meta {
   display: flex;
@@ -76,18 +65,18 @@ const formattedDate = date
 }
 .tag {
   font-family: 'Courier New', monospace;
-  font-size: 9px;
-  letter-spacing: 0.22em;
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--dimmer);
+  color: var(--muted);
   border: 1px solid var(--border);
   padding: 4px 10px;
 }
 .date {
   font-family: 'Courier New', monospace;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
-  color: var(--dimmer);
+  color: var(--muted);
 }
 
 h1.title {
@@ -103,8 +92,7 @@ h1.title {
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 16px;
   line-height: 1.7;
-  color: var(--text);
-  opacity: 0.58;
+  color: var(--muted);
   margin-bottom: 40px;
   max-width: 480px;
 }
@@ -113,35 +101,5 @@ h1.title {
   height: 1px;
   background: var(--border);
   margin-bottom: 48px;
-}
-
-/* Accent lights — fixed position, upper area only, never over content */
-.accent-1 {
-  position: absolute;
-  top: 0; right: -60px;
-  width: 380px; height: 280px;
-  background: radial-gradient(ellipse at 65% 30%, rgba(196,169,122,0.065) 0%, transparent 60%);
-  pointer-events: none;
-  z-index: 0;
-}
-.accent-2 {
-  position: absolute;
-  top: 200px; left: 0;
-  width: 260px; height: 220px;
-  background: radial-gradient(ellipse at 0% 50%, rgba(196,169,122,0.032) 0%, transparent 62%);
-  pointer-events: none;
-  z-index: 0;
-}
-.accent-3 {
-  position: absolute;
-  top: 500px; right: 0;
-  width: 200px; height: 180px;
-  background: radial-gradient(ellipse at 100% 40%, rgba(220,210,195,0.022) 0%, transparent 58%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-@media (max-width: 768px) {
-  .accent-1, .accent-2, .accent-3 { opacity: 0.5; }
 }
 </style>

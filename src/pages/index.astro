@@ -1,85 +1,113 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteFooter from '../components/SiteFooter.astro'
 import { getCollection } from 'astro:content'
+import { standaloneUpdates, type CurrentItem } from '../content/currently'
 
-// Fetch all content, sorted newest first
-const writing  = (await getCollection('writing')).sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
-const blog     = (await getCollection('blog')).sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
-const software = (await getCollection('software'))
+const writing = await getCollection('writing', ({ data }) => import.meta.env.DEV || !data.draft)
+writing.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+const software = await getCollection('software', ({ data }) => import.meta.env.DEV || !data.draft)
+
+const currentItems: CurrentItem[] = [
+  ...standaloneUpdates,
+  ...[...software, ...writing].filter(({ data }) => data.current).map(({ collection, id, data }) => ({
+    title: data.title,
+    description: data.currentNote,
+    href: `/${collection}/${id}`,
+  })),
+]
+const softwareArchive = software.filter(({ data }) => !data.current)
+const writingArchive = writing.filter(({ id, data }) =>
+  !data.current && !standaloneUpdates.some(({ readMoreWritingId }) => readMoreWritingId === id)
+)
 
 function shortDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
+  return new Date(dateStr).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 }
 ---
 <BaseLayout title="Mohammad Durrani">
   <div class="page">
-    <div class="noise"></div>
-    <div class="edge-l"></div>
-    <div class="edge-r"></div>
-
     <div class="si">
       <header class="header">
-        <span class="pre-name">Software Engineer · Writer · Peshawar, Pakistan</span>
-        <div class="name-block">
-          <span class="name-first">Mohammad</span>
-          <span class="name-last">Durrani</span>
+        <h1 class="name"><span>Mohammad</span> Durrani</h1>
+        <p class="intro-meta">Software Engineer · Writer <span class="intro-separator" aria-hidden="true">· </span><span class="intro-location">Peshawar / Islamabad, Pakistan</span></p>
+        <div class="bio">
+          <p>I build software and write things. Essays, screenplays, short stories. Sometimes they overlap. Usually they don’t.</p>
+          <p>My projects range from tools for World of Warcraft to chess you can play in a terminal. This is where I collect what I’ve made and write about how it came together.</p>
         </div>
-        <div class="rule"></div>
-        <p class="bio">I build software and write things — essays, screenplays, short stories. Sometimes these overlap. Usually they don't.</p>
-        <nav class="links">
-          <a href="https://github.com/your-handle">github</a>
-          <a href="https://twitter.com/your-handle">twitter</a>
-          <a href="/rss.xml">rss</a>
-          <a href="mailto:you@m-durrani.com">email</a>
-        </nav>
       </header>
 
-      <div class="divider"><div class="dl"></div><span class="dg">✦ ✦ ✦</span><div class="dr"></div></div>
+      {currentItems.length > 0 && (
+        <section class="content-section current-section">
+          <h2 class="section-label">Currently</h2>
+          <ul class="current-list" role="list">
+            {currentItems.map(({ title, description, href, readMoreWritingId }) => {
+              const external = href && /^(https?:)?\/\//i.test(href)
+              const hasArticle = readMoreWritingId && writing.some(({ id }) => id === readMoreWritingId)
+              return (
+                <li class="current-row">
+                  <div class="current-title">{title}</div>
+                  {description?.trim() && <p class="current-note">{description}</p>}
+                  {(href || hasArticle) && (
+                    <div class="current-actions">
+                      {href && (
+                        <a href={href} aria-label={`Open ${title}`} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+                          Open{external && <span class="current-arrow" aria-hidden="true">↗</span>}
+                        </a>
+                      )}
+                      {hasArticle && (
+                        <a href={`/writing/${readMoreWritingId}`} aria-label={`Read more about ${title}`}>
+                          Read more
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
 
-      <span class="section-label">Software</span>
-      <div class="pc">
-        {software.map(p => (
-          <a href={`/software/${p.id}`} class="card">
-            <span class="cn">{p.data.title}</span>
-            <span class="cd">{p.data.description}</span>
-          </a>
-        ))}
-      </div>
+      {softwareArchive.length > 0 && (
+        <section class="content-section">
+          {currentItems.length > 0 && <div class="divider" aria-hidden="true"><div class="dl"></div><span class="dg">✦ ✦ ✦</span><div class="dr"></div></div>}
+          <h2 class="section-label">Software</h2>
+          <div class="pc">
+            {softwareArchive.map(({ id, data }) => (
+              <a href={`/software/${id}`} class="card">
+                <span class="cn">{data.title}</span>
+                <span class="cd">{data.description}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
-      <div class="divider"><div class="dl"></div><span class="dg">✦ ✦ ✦</span><div class="dr"></div></div>
+      {writingArchive.length > 0 && (
+        <section class="content-section">
+          {(currentItems.length > 0 || softwareArchive.length > 0) && <div class="divider" aria-hidden="true"><div class="dl"></div><span class="dg">✦ ✦ ✦</span><div class="dr"></div></div>}
+          <h2 class="section-label">Writing</h2>
+          <ul class="pl">
+            {writingArchive.map(({ id, data }) => (
+              <li class="pr">
+                <time datetime={data.date} class="pd">{shortDate(data.date)}</time>
+                <a href={`/writing/${id}`} class="pt">{data.title}</a>
+                <span class="pk">{data.tag}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
-      <span class="section-label">Writing</span>
-      <ul class="pl">
-        {writing.map(p => (
-          <li class="pr">
-            <span class="pd">{shortDate(p.data.date)}</span>
-            <a href={`/writing/${p.id}`} class="pt">{p.data.title}</a>
-            <span class="pk">{p.data.tag}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div class="divider"><div class="dl"></div><span class="dg">✦ ✦ ✦</span><div class="dr"></div></div>
-
-      <span class="section-label">Blog</span>
-      <ul class="blog-list">
-        {blog.map(p => (
-          <li class="blog-row">
-            <span class="blog-date">{shortDate(p.data.date)}</span>
-            <a href={`/blog/${p.id}`} class="blog-title">{p.data.title}</a>
-            <span class="blog-arrow">→</span>
-          </li>
-        ))}
-      </ul>
-
-      <footer class="sf"><p>m-durrani.com · built by hand · no tracking</p></footer>
+      <SiteFooter />
     </div>
   </div>
 </BaseLayout>
 
 <style>
 .si {
-  max-width: 640px;
+  max-width: var(--reading-width);
   margin: 0 auto;
   padding: 0 32px;
   position: relative;
@@ -87,52 +115,101 @@ function shortDate(dateStr: string) {
 }
 
 /* ── Header ── */
-.header { padding: 64px 0 52px; position: relative; }
+.header { padding: 64px 0 48px; }
 
-.pre-name {
+.name {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-size: clamp(28px, 6vw, 38px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+.name span { color: var(--accent); }
+.intro-meta {
   font-family: 'Courier New', monospace;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.28em;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--dimmer);
-  margin: 0 0 22px;
-  display: block;
+  color: var(--muted);
+  margin-bottom: 24px;
 }
-.name-block { margin: 0 0 30px; }
-.name-first {
-  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
-  font-size: clamp(36px, 7vw, 52px);
-  font-weight: 400; font-style: italic; line-height: 1;
-  color: var(--gold); display: block; letter-spacing: -0.01em;
-}
-.name-last {
-  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
-  font-size: clamp(58px, 12vw, 96px);
-  font-weight: 400; line-height: 0.88;
-  color: var(--text); display: block;
-  letter-spacing: -0.035em; margin-left: -0.04em;
-}
-.rule { width: 320px; height: 1px; background: var(--gold); opacity: 0.5; margin: 22px 0; }
+.intro-location { display: inline-block; }
 .bio {
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 15px; line-height: 1.9;
-  color: var(--text); max-width: 420px;
-  margin: 0 0 26px; opacity: 0.72;
+  color: var(--text);
 }
-.links { display: flex; gap: 24px; flex-wrap: wrap; }
-.links a {
+.bio p + p { margin-top: 12px; }
+
+.content-section + .content-section { margin-top: 50px; }
+
+/* ── Currently ── */
+.current-section .section-label { margin-bottom: 10px; }
+.current-list {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.current-row {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr) 64px;
+  align-items: start;
+  column-gap: 16px;
+  padding-block: 12px;
+}
+.current-row + .current-row { border-top: 1px solid var(--border); }
+.current-title {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.3;
+  padding-top: 3px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.current-note {
+  grid-column: 2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.current-actions {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
   font-family: 'Courier New', monospace;
-  font-size: 10px; letter-spacing: 0.08em;
-  color: var(--muted); text-decoration: none;
-  transition: color 0.15s;
+  font-size: 11px;
+  line-height: 1.5;
 }
-.links a:hover { color: var(--gold); }
+.current-actions a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.current-actions a:hover, .current-actions a:focus-visible { color: var(--accent); }
+.current-actions a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.current-arrow {
+  display: inline-block;
+  margin-inline-start: 0.4em;
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .current-row { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+  .current-title { padding-top: 0; }
+  .current-actions { flex-flow: row wrap; align-items: baseline; gap: 4px 16px; margin-top: 4px; }
+}
 
 /* ── Software cards ── */
-.pc { display: flex; flex-direction: column; gap: 1px; margin-bottom: 50px; }
+.pc { display: flex; flex-direction: column; gap: 1px; }
 .card {
   display: flex; justify-content: space-between; align-items: center;
+  gap: 12px;
   padding: 13px 16px;
   background: var(--surface);
   border: 1px solid rgba(255,255,255,0.048);
@@ -140,19 +217,19 @@ function shortDate(dateStr: string) {
   position: relative; overflow: hidden;
   transition: background 0.2s, border-color 0.2s;
 }
-.card::before {
+a.card::before {
   content: ''; position: absolute; left: 0; top: 0; bottom: 0;
-  width: 2px; background: var(--gold);
+  width: 2px; background: var(--accent);
   transform: scaleY(0); transform-origin: bottom;
   transition: transform 0.22s ease;
 }
-.card:hover { background: rgba(255,255,255,0.038); border-color: rgba(255,255,255,0.09); }
-.card:hover::before { transform: scaleY(1); }
+a.card:hover { background: rgba(255,255,255,0.038); border-color: rgba(255,255,255,0.09); }
+a.card:hover::before { transform: scaleY(1); }
 .cn { font-family: 'Courier New', monospace; font-size: 12.5px; color: var(--text); }
 .cd { font-family: Georgia, serif; font-size: 13px; color: var(--muted); }
 
 /* ── Writing list ── */
-.pl { list-style: none; padding: 0; margin: 0 0 50px; }
+.pl { list-style: none; padding: 0; }
 .pr {
   display: grid; grid-template-columns: 70px 1fr auto;
   gap: 18px; align-items: baseline;
@@ -160,7 +237,7 @@ function shortDate(dateStr: string) {
   border-bottom: 1px solid rgba(255,255,255,0.038);
 }
 .pr:first-child { border-top: 1px solid rgba(255,255,255,0.038); }
-.pd { font-family: 'Courier New', monospace; font-size: 9.5px; color: var(--dimmer); letter-spacing: 0.03em; transition: color 0.15s; }
+.pd { font-family: 'Courier New', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.03em; transition: color 0.15s; }
 .pt {
   font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   font-size: 17px; font-weight: 400;
@@ -168,36 +245,14 @@ function shortDate(dateStr: string) {
   text-decoration: none;
   transition: color 0.15s;
 }
-.pk { font-family: 'Courier New', monospace; font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dimmer); white-space: nowrap; transition: color 0.15s; }
-.pr:hover .pt, .pr:hover .pd, .pr:hover .pk { color: var(--gold); }
+.pk { font-family: 'Courier New', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; transition: color 0.15s; }
+.pr:hover .pt, .pr:hover .pd, .pr:hover .pk { color: var(--accent); }
 
-/* ── Blog list ── */
-.blog-list { list-style: none; padding: 0; margin: 0 0 50px; }
-.blog-row {
-  display: grid; grid-template-columns: 70px 1fr 16px;
-  gap: 18px; align-items: baseline;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.038);
-}
-.blog-row:first-child { border-top: 1px solid rgba(255,255,255,0.038); }
-.blog-date { font-family: 'Courier New', monospace; font-size: 9.5px; color: var(--dimmer); transition: color 0.15s; }
-.blog-title {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 15.5px; font-weight: 400;
-  color: var(--text); opacity: 0.78;
-  text-decoration: none;
-  line-height: 1.4; transition: color 0.15s, opacity 0.15s;
-}
-.blog-arrow { font-family: 'Courier New', monospace; font-size: 11px; color: var(--dimmer); opacity: 0; transition: opacity 0.15s, color 0.15s; justify-self: end; }
-.blog-row:hover .blog-date { color: var(--gold); }
-.blog-row:hover .blog-title { color: var(--gold); opacity: 1; }
-.blog-row:hover .blog-arrow { opacity: 1; color: var(--gold); }
-
-/* ── Footer ── */
-.sf { margin-top: 60px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.038); }
-.sf p { font-family: 'Courier New', monospace; font-size: 9px; color: var(--dimmer); letter-spacing: 0.07em; }
-
-@media (max-width: 768px) {
-  .name-glow { opacity: 0.6; }
+@media (max-width: 520px) {
+  .si { padding-inline: 20px; }
+  .header { padding-top: 48px; }
+  .intro-separator { display: none; }
+  .intro-location { display: block; }
+  .pr { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 10px; }
 }
 </style>

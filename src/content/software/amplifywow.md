@@ -2,7 +2,7 @@
 title: "AmplifyWoW"
 description: "A suite of tools and guides for World of Warcraft"
 github: "https://github.com/m-durrani/amplify-wow"
-draft: false
+draft: true
 ---
 
 <p class="body">AmplifyWoW was born out of a very simple, pervasive frustration: I had too many characters, too many specs, and absolutely no way to track what I actually enjoyed playing. I needed a dashboard, a command center for my Azerothian existence.</p>
@@ -44,5 +44,5 @@ draft: false
 
 <div class="post-footer">
   <div class="pf-left">v1.2.0 Deployed</div>
-  <div class="pf-right"><a href="https://github.com/m-durrani/amplify-wow">View Source ↗</a></div>
+  <div class="pf-right"><a href="https://github.com/m-durrani/amplify-wow" target="_blank" rel="noopener noreferrer">View Source ↗</a></div>
 </div>

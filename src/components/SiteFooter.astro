@@ -1,0 +1,79 @@
+---
+import SocialLinks from './SocialLinks.astro'
+
+interface Props {
+  showBackArrow?: boolean
+}
+
+const { showBackArrow = false } = Astro.props
+---
+<footer class:list={['site-footer', { 'site-footer--content': showBackArrow }]}>
+  <div class="footer-divider" aria-hidden="true"><span></span></div>
+  {showBackArrow && (
+    <a href="/" class="home-link">
+      <span aria-hidden="true">←</span>
+      <span class="link-label">m-durrani.com</span>
+    </a>
+  )}
+  <SocialLinks />
+</footer>
+
+<style>
+.site-footer {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 60px;
+}
+
+.site-footer--content {
+  margin-top: 80px;
+}
+
+.footer-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateY(-6px);
+}
+
+.site-footer--content .footer-divider {
+  margin-bottom: 4px;
+}
+
+.footer-divider span {
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.7);
+  transform: rotate(45deg);
+}
+
+.footer-divider::before,
+.footer-divider::after {
+  content: '';
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgb(var(--accent-rgb) / 0.5);
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.link-label {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.home-link:hover,
+.home-link:focus-visible { color: var(--accent); }
+</style>

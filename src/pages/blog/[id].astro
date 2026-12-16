@@ -1,21 +1,14 @@
 ---
-import { getCollection, render } from 'astro:content';
-import ContentLayout from '../../layouts/ContentLayout.astro';
+import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('blog');
+  const entries = await getCollection('writing', ({ data }) =>
+    data.legacyBlogUrl && (import.meta.env.DEV || !data.draft)
+  );
   return entries.map(entry => ({
     params: { id: entry.id },
-    props: { entry },
   }));
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
+return Astro.redirect(`/writing/${Astro.params.id}`, 301);
 ---
-
-<ContentLayout title={entry.data.title} description={entry.data.description} date={entry.data.date} tag="Blog">
-  <div class="wrap">
-    <Content />
-  </div>
-</ContentLayout>

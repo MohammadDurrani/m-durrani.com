@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# m-durrani.com
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Static Astro site for Cloudflare Workers Static Assets. Use the Node version in `.node-version`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- `npm ci` installs the locked dependencies.
+- `npm run dev` shows all content, including drafts. Keep the dev server local.
+- `npm run build` writes public pages and Cloudflare headers to `dist/`.
+- `npm run preview` serves the production build locally. Verify Cloudflare headers after deployment.
+- `npm audit` checks dependencies against known advisories.
 
-## 🚀 Project Structure
+Stop the dev server before reinstalling on Windows to release native compiler files.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Homepage content
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+- Add writing under `src/content/writing/` and set `tag` to `Essay`, `Blog`, or `Story`.
+- Set `current: true` on a software or writing entry to move it to Currently on the homepage. Use the optional `currentNote` for the description shown there. Remove the flag to return the entry to Software or Writing.
+- Add standalone updates to `src/content/currently.ts` with a title and an optional description and link.
+- Empty sections are hidden. Entries with `draft: true` only appear in development.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Dependency maintenance
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Astro is the only direct dependency. SVGO 4.1.0 and its css-select dependency
+request css-what 7. The scoped override selects 8.1.0 for the selector parser
+security fixes. Recheck it when updating Astro or SVGO. Remove the override
+when the dependency chain accepts a patched release, then run a clean install,
+audit, build and test SVG optimization. Review proposed major changes before
+using npm audit fix --force.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Hosting
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Only publish dist/. The Cloudflare policy in public/_headers blocks scripts
+and framing. Review it before adding interactive scripts or external embeds.
+Only fingerprinted files under /_astro/ receive year-long immutable caching.

@@ -25,6 +25,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     flex-direction: column;
     padding: 6rem 0 4rem;
     max-width: 480px;
+    color: var(--text);
   }
 
   .code {
@@ -32,7 +33,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-muted);
+    color: var(--muted);
     margin-bottom: 0.5rem;
   }
 
@@ -45,7 +46,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   p {
-    color: var(--color-muted);
+    color: var(--muted);
     margin: 0 0 2rem;
   }
 
@@ -54,8 +55,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     align-items: center;
     gap: 0.4rem;
     font-size: 0.875rem;
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 6px;
     padding: 0.4rem 0.75rem;
     width: fit-content;
@@ -64,19 +65,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .back-link:hover {
-    border-color: var(--color-text);
+    border-color: var(--accent);
   }
 
   .suggestions {
     margin-top: 2.5rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--border);
     font-size: 0.875rem;
-    color: var(--color-muted);
+    color: var(--muted);
   }
 
   .suggestions a {
-    color: var(--color-text);
+    color: var(--text);
     text-underline-offset: 3px;
   }
 </style>

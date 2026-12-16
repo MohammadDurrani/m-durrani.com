@@ -8,23 +8,24 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background: #0a0a09;
+  background: var(--bg);
 }
 
 /* ─── Tokens ────────────────────────────────────────────────────── */
 :root {
-    --bg: #0a0a09;
-    --text: #ddd8ce;
-    --muted: #6b614e;
-    --dimmer: #4b4437;
-    --gold: #c4a97a;
+    --bg: #08060c;
+    --text: #eee9e7;
+    --muted: #b4b2ba;
+    --dimmer: #85838e;
+    --accent-rgb: 190 153 235;
+    --accent: rgb(var(--accent-rgb));
     --border: rgba(255, 255, 255, 0.058);
+    --reading-width: 640px;
     --surface: rgba(255, 255, 255, 0.022);
 }
 
 /* ─── Shared page shell ─────────────────────────────────────────── */
 .page {
-  background: var(--bg);
   color: var(--text);
   position: relative;
   overflow: visible;
@@ -32,41 +33,9 @@ body {
   padding-bottom: 96px;
 }
 
-/* ─── Noise texture ─────────────────────────────────────────────── */
-.noise {
-  position: absolute;
-  inset: 0;
-  opacity: 0.042;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 300px 300px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ─── Edge lights (both pages) ──────────────────────────────────── */
-.edge-l {
-  position: absolute;
-  top: 0; left: 0;
-  width: 340px;
-  height: 100%;
-  background: linear-gradient(to right, rgb(196 169 122 / 6%) 0%, rgb(196 169 122 / 2%) 55%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-.edge-r {
-  position: absolute;
-  top: 0; right: 0;
-  width: 340px;
-  height: 100%;
-  background: linear-gradient(to left, rgb(196 169 122 / 6%) 0%, rgb(196 169 122 / 2%) 55%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 /* ─── Content column ────────────────────────────────────────────── */
 .wrap {
-  max-width: 640px;
+  max-width: var(--reading-width);
   margin: 0 auto;
   padding: 0 40px;
   position: relative;
@@ -93,10 +62,11 @@ body {
 /* ─── Section label ─────────────────────────────────────────────── */
 .section-label {
   font-family: 'Courier New', monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.26em;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
   margin: 0 0 24px;
   display: block;
 }
@@ -107,7 +77,6 @@ p.body {
   font-size: 16.5px;
   line-height: 1.9;
   color: var(--text);
-  opacity: 0.78;
   margin-bottom: 1.6em;
 }
 p.body.drop-cap::first-letter {
@@ -118,17 +87,17 @@ p.body.drop-cap::first-letter {
   line-height: 0.72;
   margin-right: 0.07em;
   margin-top: 0.05em;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 /* ─── Links (prose) ─────────────────────────────────────────────── */
 p.body a {
-  color: var(--gold);
+  color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px solid rgba(196,169,122,0.28);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.28);
   transition: border-bottom-color 0.15s;
 }
-p.body a:hover { border-bottom-color: var(--gold); }
+p.body a:hover { border-bottom-color: var(--accent); }
 
 /* ─── Standalone reference links ───────────────────────────────── */
 a.ref-link {
@@ -143,15 +112,15 @@ a.ref-link {
   transition: color 0.15s;
 }
 a.ref-link::after { content: '↗'; font-size: 10px; color: var(--dimmer); transition: color 0.15s; }
-a.ref-link:hover, a.ref-link:hover::after { color: var(--gold); }
+a.ref-link:hover, a.ref-link:hover::after { color: var(--accent); }
 .ref-list { margin: 24px 0 40px; display: flex; flex-direction: column; gap: 10px; }
 
 /* ─── Footnote links ────────────────────────────────────────────── */
-sup { font-family: 'Courier New', monospace; font-size: 9px; color: var(--gold); vertical-align: super; margin-left: 1px; }
-sup a { color: var(--gold); text-decoration: none; opacity: 0.7; transition: opacity 0.15s; }
+sup { font-family: 'Courier New', monospace; font-size: 9px; color: var(--accent); vertical-align: super; margin-left: 1px; }
+sup a { color: var(--accent); text-decoration: none; opacity: 0.7; transition: opacity 0.15s; }
 sup a:hover { opacity: 1; }
 a.fn-backref { font-family: 'Courier New', monospace; font-size: 9px; color: var(--dimmer); text-decoration: none; margin-left: 6px; transition: color 0.15s; }
-a.fn-backref:hover { color: var(--gold); }
+a.fn-backref:hover { color: var(--accent); }
 
 /* ─── Headings ──────────────────────────────────────────────────── */
 h2.h2 {
@@ -170,7 +139,7 @@ h3.h3 {
   font-weight: 400;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
   margin: 40px 0 16px;
 }
 
@@ -178,7 +147,7 @@ h3.h3 {
 blockquote {
   margin: 40px 0;
   padding: 0 0 0 22px;
-  border-left: 2px solid var(--gold);
+  border-left: 2px solid var(--accent);
 }
 blockquote p {
   font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
@@ -210,16 +179,16 @@ ul.list, ol.list {
   margin: 24px 0 32px;
 }
 ul.list li { padding-left: 20px; position: relative; margin-bottom: 6px; }
-ul.list li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-size: 13px; }
+ul.list li::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-size: 13px; }
 ol.list { counter-reset: ol; }
 ol.list li { padding-left: 28px; position: relative; margin-bottom: 6px; counter-increment: ol; }
-ol.list li::before { content: counter(ol); position: absolute; left: 0; font-family: 'Courier New', monospace; font-size: 10px; color: var(--gold); top: 4px; }
+ol.list li::before { content: counter(ol); position: absolute; left: 0; font-family: 'Courier New', monospace; font-size: 10px; color: var(--accent); top: 4px; }
 
 /* ─── Code ──────────────────────────────────────────────────────── */
 pre {
   background: rgba(255,255,255,0.028);
   border: 1px solid var(--border);
-  border-left: 2px solid var(--gold);
+  border-left: 2px solid var(--accent);
   padding: 22px 24px;
   margin: 32px 0;
   overflow-x: auto;
@@ -234,10 +203,10 @@ pre code {
 code.inline {
   font-family: 'Courier New', monospace;
   font-size: 13.5px;
-  color: var(--gold);
-  background: rgba(196,169,122,0.08);
+  color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.08);
   padding: 1px 6px;
-  border: 1px solid rgba(196,169,122,0.15);
+  border: 1px solid rgb(var(--accent-rgb) / 0.15);
 }
 
 /* ─── Table ─────────────────────────────────────────────────────── */
@@ -246,17 +215,17 @@ table.tbl { width: 100%; border-collapse: collapse; font-family: 'Courier New', 
 table.tbl th { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 400; padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
 table.tbl td { padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--text); opacity: 0.7; vertical-align: top; line-height: 1.5; }
 table.tbl tr:hover td { background: rgba(255,255,255,0.015); }
-table.tbl td:first-child { color: var(--gold); opacity: 1; }
+table.tbl td:first-child { color: var(--accent); opacity: 1; }
 
 /* ─── Note box ──────────────────────────────────────────────────── */
 .note {
   margin: 36px 0;
   padding: 18px 22px;
-  background: rgba(196,169,122,0.05);
-  border: 1px solid rgba(196,169,122,0.14);
-  border-left: 2px solid var(--gold);
+  background: rgb(var(--accent-rgb) / 0.05);
+  border: 1px solid rgb(var(--accent-rgb) / 0.14);
+  border-left: 2px solid var(--accent);
 }
-.note-label { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 8px; }
+.note-label { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 8px; }
 .note p { font-family: Georgia, serif; font-size: 14.5px; line-height: 1.75; color: var(--text); opacity: 0.68; }
 
 /* ─── Wide image / embed bleed ──────────────────────────────────── */
@@ -267,7 +236,7 @@ table.tbl td:first-child { color: var(--gold); opacity: 1; }
   margin-top: 48px;
 }
 figcaption {
-  max-width: 640px;
+  max-width: var(--reading-width);
   margin: 12px auto 0;
   padding: 0 40px;
   font-family: 'Courier New', monospace;
@@ -297,7 +266,7 @@ a.pdf-btn {
   text-decoration: none;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
-a.pdf-btn:hover { border-color: rgba(196,169,122,0.4); color: var(--gold); background: rgba(196,169,122,0.04); }
+a.pdf-btn:hover { border-color: rgb(var(--accent-rgb) / 0.4); color: var(--accent); background: rgb(var(--accent-rgb) / 0.04); }
 .pdf-icon { width: 14px; height: 14px; border: 1px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 8px; flex-shrink: 0; }
 
 /* ─── Section break ─────────────────────────────────────────────── */
@@ -309,19 +278,11 @@ a.pdf-btn:hover { border-color: rgba(196,169,122,0.4); color: var(--gold); backg
 .fn-list { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); }
 .fn-label { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dimmer); display: block; margin-bottom: 14px; }
 .fn-list ol { list-style: none; counter-reset: fn; padding: 0; margin: 0; }
-.fn-list ol li { counter-increment: fn; font-family: Georgia, serif; font-size: 13px; line-height: 1.7; color: var(--text); opacity: 0.48; padding: 6px 0 6px 22px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.025); }
-.fn-list ol li::before { content: counter(fn); position: absolute; left: 0; font-family: 'Courier New', monospace; font-size: 9px; color: var(--gold); top: 9px; }
-
-/* ─── Post footer ───────────────────────────────────────────────── */
-.post-footer { margin-top: 80px; padding-top: 28px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.post-footer .pf-left { font-family: 'Courier New', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: var(--dimmer); }
-.post-footer .pf-right a { font-family: 'Courier New', monospace; font-size: 9.5px; letter-spacing: 0.12em; color: var(--muted); text-decoration: none; transition: color 0.15s; }
-.post-footer .pf-right a:hover { color: var(--gold); }
+.fn-list ol li { counter-increment: fn; font-family: Georgia, serif; font-size: 13px; line-height: 1.7; color: color-mix(in srgb, var(--text) 55%, var(--bg)); padding: 6px 0 6px 22px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.025); }
+.fn-list ol li::before { content: counter(fn); position: absolute; left: 0; font-family: 'Courier New', monospace; font-size: 9px; color: var(--accent); top: 9px; }
 
 /* ─── Mobile ────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .edge-l { width: 80px; background: linear-gradient(to right, rgba(196,169,122,0.028) 0%, transparent 100%); }
-  .edge-r { width: 80px; background: linear-gradient(to left, rgba(196,169,122,0.02) 0%, transparent 100%); }
   .wide-wrap, .embed-wrap { width: 100%; margin-left: 0; margin-right: 0; }
   figcaption { padding: 0; }
 }
