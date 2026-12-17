@@ -2,11 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 
 const colors = [
-  { token: '--text', label: 'Text', usage: 'Headings, titles, and body copy.' },
+  { token: '--accent', label: 'Amber', usage: 'First name, section labels, links, arrows, and focus.' },
+  { token: '--text', label: 'Ivory', usage: 'Headings, titles, and body copy.' },
   { token: '--muted', label: 'Muted', usage: 'Dates, subtitles, and project descriptions.' },
   { token: '--dimmer', label: 'Dimmer', usage: 'Captions and divider marks.' },
-  { token: '--accent', label: 'Accent', usage: 'First name, inline links, and focus highlights.' },
-  { token: '--warm', label: 'Warm', usage: 'Section labels and external-link arrows.' },
+]
+
+const surfaces = [
+  { token: '--bg', label: 'Background', usage: 'The base color across the site.' },
+  { token: '--surface', label: 'Surface', usage: 'A subtle amber tint for cards.' },
+  { token: '--border', label: 'Border', usage: 'Dividers and outlines.' },
 ]
 ---
 <BaseLayout title="Site Palette — Mohammad Durrani" description="A visual reference for the site's colors." noindex>
@@ -14,13 +19,14 @@ const colors = [
     <div class="wrap palette">
       <a class="back" href="/">← Mohammad Durrani</a>
       <h1>Site palette</h1>
-      <p class="intro">The foreground colors, shown on the site background.</p>
 
       <dl class="swatches">
-        {colors.map(({ token, label, usage }) => (
+        {[...colors, ...surfaces].map(({ token, label, usage }, index) => (
           <div class="swatch" style={`--sample: var(${token})`}>
             <dt>
-              <span class="sample" aria-hidden="true">Aa</span>
+              {index < colors.length
+                ? <span class="sample" aria-hidden="true">Aa</span>
+                : <span class="sample surface-sample" aria-hidden="true"></span>}
               <span class="name">{label}</span>
               <code>{token}</code>
             </dt>
@@ -70,7 +76,7 @@ const colors = [
     letter-spacing: -0.02em;
   }
 
-  .intro, dd {
+  dd {
     color: var(--muted);
     font-family: Georgia, serif;
     line-height: 1.6;
@@ -78,7 +84,7 @@ const colors = [
 
   .swatches {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin: 24px 0 40px;
   }
@@ -90,6 +96,12 @@ const colors = [
     color: var(--sample);
     font-size: 32px;
     line-height: 1.5;
+  }
+
+  .surface-sample {
+    height: 52px;
+    border: 1px solid var(--border);
+    background: var(--sample);
   }
 
   .name { display: block; font: 16px Georgia, serif; }

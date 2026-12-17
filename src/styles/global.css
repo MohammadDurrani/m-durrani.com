@@ -13,14 +13,13 @@ body {
 
 /* ─── Tokens ────────────────────────────────────────────────────── */
 :root {
-    --bg: #0b0912;
-    --text: #f4efe8;
-    --muted: #bbb6c6;
-    --dimmer: #8b8798;
-    --accent-rgb: 183 148 255;
+    --bg: #100d0b;
+    --text: #f4ede3;
+    --muted: #c0b3a5;
+    --dimmer: #98897a;
+    --accent-rgb: 242 182 109;
     --accent: rgb(var(--accent-rgb));
-    --warm: #f2b66d;
-    --border: rgba(255, 255, 255, 0.11);
+    --border: rgb(244 225 203 / 0.14);
     --reading-width: 640px;
     --surface: rgb(var(--accent-rgb) / 0.05);
 }
@@ -67,7 +66,7 @@ body {
   font-weight: 400;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--warm);
+  color: var(--accent);
   margin: 0 0 24px;
   display: block;
 }
@@ -113,7 +112,7 @@ a.ref-link {
   transition: color 0.15s;
 }
 a.ref-link::after { content: '↗'; font-size: 10px; }
-.external-arrow, a.ref-link::after { color: var(--warm); }
+.external-arrow, a.ref-link::after { color: var(--accent); }
 a.ref-link:hover { color: var(--accent); }
 .ref-list { margin: 24px 0 40px; display: flex; flex-direction: column; gap: 10px; }
 
