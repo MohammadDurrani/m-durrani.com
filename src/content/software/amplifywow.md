@@ -44,5 +44,5 @@ draft: true
 
 <div class="post-footer">
   <div class="pf-left">v1.2.0 Deployed</div>
-  <div class="pf-right"><a href="https://github.com/m-durrani/amplify-wow" target="_blank" rel="noopener noreferrer">View Source ↗</a></div>
+  <div class="pf-right"><a href="https://github.com/m-durrani/amplify-wow" target="_blank" rel="noopener noreferrer">View Source <span class="external-arrow" aria-hidden="true">↗</span></a></div>
 </div>

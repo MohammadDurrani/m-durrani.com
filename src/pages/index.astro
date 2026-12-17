@@ -52,7 +52,7 @@ function shortDate(dateStr: string) {
                     <div class="current-actions">
                       {href && (
                         <a href={href} aria-label={`Open ${title}`} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
-                          Open{external && <span class="current-arrow" aria-hidden="true">↗</span>}
+                          Open{external && <span class="current-arrow external-arrow" aria-hidden="true">↗</span>}
                         </a>
                       )}
                       {hasArticle && (
@@ -143,7 +143,7 @@ function shortDate(dateStr: string) {
 }
 .bio p + p { margin-top: 12px; }
 
-.content-section + .content-section { margin-top: 50px; }
+.current-section, .content-section + .content-section { margin-top: 50px; }
 
 /* ── Currently ── */
 .current-section .section-label { margin-bottom: 10px; }
@@ -196,7 +196,6 @@ function shortDate(dateStr: string) {
 .current-arrow {
   display: inline-block;
   margin-inline-start: 0.4em;
-  color: var(--accent);
 }
 
 @media (max-width: 560px) {
@@ -212,7 +211,7 @@ function shortDate(dateStr: string) {
   gap: 12px;
   padding: 13px 16px;
   background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.048);
+  border: 1px solid var(--border);
   text-decoration: none;
   position: relative; overflow: hidden;
   transition: background 0.2s, border-color 0.2s;
@@ -223,7 +222,7 @@ a.card::before {
   transform: scaleY(0); transform-origin: bottom;
   transition: transform 0.22s ease;
 }
-a.card:hover { background: rgba(255,255,255,0.038); border-color: rgba(255,255,255,0.09); }
+a.card:hover { background: rgb(var(--accent-rgb) / 0.08); border-color: rgb(var(--accent-rgb) / 0.25); }
 a.card:hover::before { transform: scaleY(1); }
 .cn { font-family: 'Courier New', monospace; font-size: 12.5px; color: var(--text); }
 .cd { font-family: Georgia, serif; font-size: 13px; color: var(--muted); }
@@ -234,9 +233,9 @@ a.card:hover::before { transform: scaleY(1); }
   display: grid; grid-template-columns: 70px 1fr auto;
   gap: 18px; align-items: baseline;
   padding: 14px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.038);
+  border-bottom: 1px solid var(--border);
 }
-.pr:first-child { border-top: 1px solid rgba(255,255,255,0.038); }
+.pr:first-child { border-top: 1px solid var(--border); }
 .pd { font-family: 'Courier New', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.03em; transition: color 0.15s; }
 .pt {
   font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;

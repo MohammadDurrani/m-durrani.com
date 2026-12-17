@@ -13,15 +13,16 @@ body {
 
 /* ─── Tokens ────────────────────────────────────────────────────── */
 :root {
-    --bg: #08060c;
-    --text: #eee9e7;
-    --muted: #b4b2ba;
-    --dimmer: #85838e;
-    --accent-rgb: 190 153 235;
+    --bg: #0b0912;
+    --text: #f4efe8;
+    --muted: #bbb6c6;
+    --dimmer: #8b8798;
+    --accent-rgb: 183 148 255;
     --accent: rgb(var(--accent-rgb));
-    --border: rgba(255, 255, 255, 0.058);
+    --warm: #f2b66d;
+    --border: rgba(255, 255, 255, 0.11);
     --reading-width: 640px;
-    --surface: rgba(255, 255, 255, 0.022);
+    --surface: rgb(var(--accent-rgb) / 0.05);
 }
 
 /* ─── Shared page shell ─────────────────────────────────────────── */
@@ -49,8 +50,8 @@ body {
   gap: 12px;
   margin: 0 0 46px;
 }
-.divider .dl { flex: 1; height: 1px; background: linear-gradient(to right, rgba(255,255,255,0.04), transparent); }
-.divider .dr { flex: 1; height: 1px; background: linear-gradient(to left, rgba(255,255,255,0.04), transparent); }
+.divider .dl { flex: 1; height: 1px; background: linear-gradient(to right, var(--border), transparent); }
+.divider .dr { flex: 1; height: 1px; background: linear-gradient(to left, var(--border), transparent); }
 .divider .dg {
   font-family: Georgia, serif;
   font-size: 9px;
@@ -66,7 +67,7 @@ body {
   font-weight: 400;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--warm);
   margin: 0 0 24px;
   display: block;
 }
@@ -111,8 +112,9 @@ a.ref-link {
   text-decoration: none;
   transition: color 0.15s;
 }
-a.ref-link::after { content: '↗'; font-size: 10px; color: var(--dimmer); transition: color 0.15s; }
-a.ref-link:hover, a.ref-link:hover::after { color: var(--accent); }
+a.ref-link::after { content: '↗'; font-size: 10px; }
+.external-arrow, a.ref-link::after { color: var(--warm); }
+a.ref-link:hover { color: var(--accent); }
 .ref-list { margin: 24px 0 40px; display: flex; flex-direction: column; gap: 10px; }
 
 /* ─── Footnote links ────────────────────────────────────────────── */
@@ -271,7 +273,7 @@ a.pdf-btn:hover { border-color: rgb(var(--accent-rgb) / 0.4); color: var(--accen
 
 /* ─── Section break ─────────────────────────────────────────────── */
 .section-rule { display: flex; align-items: center; gap: 12px; margin: 56px 0 48px; }
-.section-rule .sr-line { flex: 1; height: 1px; background: rgba(255,255,255,0.04); }
+.section-rule .sr-line { flex: 1; height: 1px; background: var(--border); }
 .section-rule .sr-mark { font-family: Georgia, serif; font-size: 9px; color: var(--dimmer); letter-spacing: 0.45em; }
 
 /* ─── Footnotes ─────────────────────────────────────────────────── */

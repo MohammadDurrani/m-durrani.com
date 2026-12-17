@@ -4,8 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 const colors = [
   { token: '--text', label: 'Text', usage: 'Headings, titles, and body copy.' },
   { token: '--muted', label: 'Muted', usage: 'Dates, subtitles, and project descriptions.' },
-  { token: '--dimmer', label: 'Dimmer', usage: 'Captions, divider marks, and reference arrows.' },
-  { token: '--accent', label: 'Accent', usage: 'Section labels, inline links, and focus highlights.' },
+  { token: '--dimmer', label: 'Dimmer', usage: 'Captions and divider marks.' },
+  { token: '--accent', label: 'Accent', usage: 'First name, inline links, and focus highlights.' },
+  { token: '--warm', label: 'Warm', usage: 'Section labels and external-link arrows.' },
 ]
 ---
 <BaseLayout title="Site Palette — Mohammad Durrani" description="A visual reference for the site's colors." noindex>
@@ -13,7 +14,7 @@ const colors = [
     <div class="wrap palette">
       <a class="back" href="/">← Mohammad Durrani</a>
       <h1>Site palette</h1>
-      <p class="intro">The four foreground colors, shown on the site background.</p>
+      <p class="intro">The foreground colors, shown on the site background.</p>
 
       <dl class="swatches">
         {colors.map(({ token, label, usage }) => (
@@ -77,7 +78,7 @@ const colors = [
 
   .swatches {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 16px;
     margin: 24px 0 40px;
   }
