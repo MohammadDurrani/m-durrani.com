@@ -27,7 +27,16 @@ const { showBackArrow = false } = Astro.props
 }
 
 .site-footer--content {
-  margin-top: 80px;
+  --social-border: transparent;
+  --social-background: transparent;
+  --social-color: var(--muted);
+  margin-top: 64px;
+}
+
+.site-footer--content :global(.social-links) {
+  width: min(100%, 320px);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0;
 }
 
 .footer-divider {
@@ -61,6 +70,8 @@ const { showBackArrow = false } = Astro.props
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 32px;
+  padding-inline: 8px;
   font-family: 'Courier New', monospace;
   font-size: 11px;
   letter-spacing: 0.1em;
@@ -76,4 +87,10 @@ const { showBackArrow = false } = Astro.props
 
 .home-link:hover,
 .home-link:focus-visible { color: var(--accent); }
+
+@media (max-width: 600px) {
+  .site-footer--content {
+    margin-top: 52px;
+  }
+}
 </style>

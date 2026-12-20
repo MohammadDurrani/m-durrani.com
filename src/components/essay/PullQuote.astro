@@ -1,0 +1,17 @@
+---
+// An excerpt with optional one-click copying.
+interface Props {
+  text: string
+  share?: boolean
+}
+const { text, share } = Astro.props
+---
+
+<figure class="pull">
+  “{text}”
+  {share && (
+    <figcaption>
+      <clipboard-copy value={text}>Copy quotation</clipboard-copy>
+    </figcaption>
+  )}
+</figure>

@@ -1,0 +1,96 @@
+---
+// Opt-in seat-count exercises. Static examples remain in the document without JS.
+interface Props {
+  kind: 'slider' | 'calculator' | 'steps' | 'quiz'
+}
+const { kind } = Astro.props
+---
+
+<div class="panel" data-demo={kind}>
+  {kind === 'slider' && (
+    <>
+      <label>
+        Seconds between reports
+        <input type="range" min="30" max="300" step="30" value="180" />
+      </label>
+      <output>180 seconds · 20 reports per hour</output>
+    </>
+  )}
+  {kind === 'calculator' && (
+    <>
+      <label>
+        Sales per minute
+        <input type="number" min="0" max="100" value="2" />
+      </label>
+      <output>6 sales during a three-minute gap</output>
+    </>
+  )}
+  {kind === 'steps' && (
+    <>
+      <div class="actions enhanced">
+        <button>Previous</button>
+        <button>Next</button>
+      </div>
+      <output>0 min · Read 42 → display 42</output>
+      <noscript>1 min · Hold 42. 2 min · Expire. 3 min · Read 40.</noscript>
+    </>
+  )}
+  {kind === 'quiz' && (
+    <fieldset>
+      <legend>The last report is four minutes old. What should we show?</legend>
+      <label>
+        <input type="radio" name="answer" /> 40 seats
+      </label>
+      <label>
+        <input type="radio" name="answer" value="right" /> Last report at 22:03
+      </label>
+      <output></output>
+      <noscript>Show the time. The count expired after two minutes.</noscript>
+    </fieldset>
+  )}
+</div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-demo]')) {
+    const out = box.querySelector('output')!
+    const input = box.querySelector('input')
+    if (input)
+      box.oninput = (e) => {
+        const n = input.valueAsNumber
+        switch (box.dataset.demo) {
+          case 'slider':
+            out.value = n + ' seconds · ' + +(3600 / n).toFixed(1) + ' reports per hour'
+            break
+          case 'calculator':
+            out.value =
+              input.validity.valid && Number.isFinite(n)
+                ? n * 3 + ' sales during a three-minute gap'
+                : 'Enter a whole number from 0 to 100.'
+            break
+          case 'quiz':
+            out.value =
+              (e.target as HTMLInputElement).value === 'right'
+                ? 'Correct. The count has expired.'
+                : 'Try again. Check the age of the count.'
+        }
+      }
+    if (box.dataset.demo === 'steps') {
+      const [back, next] = box.querySelectorAll('button')
+      const states = [
+        out.value,
+        '1 min · Hold 42',
+        '2 min · Expire → show 22:00',
+        '3 min · Read 40 → display 40',
+      ]
+      let i = 0
+      const change = (n: number) => {
+        i += n
+        back.disabled = i === 0
+        next.disabled = i === states.length - 1
+        out.value = states[i]
+      }
+      back.onclick = () => change(-1)
+      next.onclick = () => change(1)
+      change(0)
+    }
+  }
+</script>

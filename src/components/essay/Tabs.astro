@@ -1,0 +1,38 @@
+---
+// Three named slots with keyboard navigation. Panels stay readable without scripts.
+interface Props {
+  id: string
+  labels: string[]
+}
+const { id, labels } = Astro.props
+---
+
+<tab-container>
+  <div role="tablist" aria-label={id}>
+    {labels.map((label, i) => (
+      <button
+        role="tab"
+        aria-controls={id + i + 'pane'}
+        id={id + i}
+        aria-selected={i === 0}
+        tabindex={i === 0 ? 0 : -1}
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+  {labels.map((label, i) => (
+    <div role="tabpanel" id={id + i + 'pane'} tabindex="0" aria-labelledby={id + i}>
+      <noscript>{label}</noscript>
+      <slot name={label} />
+    </div>
+  ))}
+</tab-container>
+<script>
+  import '@github/tab-container-element'
+  document
+    .querySelectorAll('tab-container')
+    .forEach((group) =>
+      group.querySelectorAll<HTMLElement>('[role=tabpanel]').forEach((p, i) => (p.hidden = i !== 0)),
+    )
+</script>

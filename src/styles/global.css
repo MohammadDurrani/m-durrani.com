@@ -99,6 +99,34 @@ p.body a {
 }
 p.body a:hover { border-bottom-color: var(--accent); }
 
+/* ─── Article audio ─────────────────────────────────────────────── */
+audio[controls] {
+  --player-bg: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  display: block;
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--player-bg);
+  color-scheme: dark;
+  accent-color: var(--accent);
+}
+
+audio[controls]::-webkit-media-controls-enclosure {
+  border-radius: inherit;
+  background: var(--player-bg);
+}
+
+audio[controls]::-webkit-media-controls-panel {
+  background: var(--player-bg);
+}
+
+audio[controls]::-webkit-media-controls-current-time-display,
+audio[controls]::-webkit-media-controls-time-remaining-display {
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+}
+
 /* ─── Standalone reference links ───────────────────────────────── */
 a.ref-link {
   display: inline-flex;
@@ -128,7 +156,6 @@ h2.h2 {
   font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   font-size: 26px;
   font-weight: 400;
-  color: var(--text);
   margin: 56px 0 20px;
   letter-spacing: -0.01em;
   padding-bottom: 14px;

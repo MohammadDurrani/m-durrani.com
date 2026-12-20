@@ -1,0 +1,365 @@
+---
+title: "The last seat on the night train"
+subtitle: "What a departure board owes the person standing at the back of the queue."
+tag: Essay
+date: "2026-12-06"
+updated: "2026-12-19"
+author: "Mina North (fictional)"
+tags: [Interfaces, Railways, Time]
+previous: {title: "The station office", href: /writing/kitchen-sink/uses/}
+next: {title: "The new board", href: /writing/kitchen-sink/project/}
+related:
+  - {title: "Three studies of platform two", href: /writing/kitchen-sink/gallery/}
+backlinks:
+  - {title: "Notes for the railway club", href: /writing/kitchen-sink/talks/}
+sources:
+  - {title: "North Line · replay ledger (fictional PDF)", href: /sink/ledger.pdf}
+  - {title: "Platform observations · CSV", href: /sink/readings.csv}
+revisions:
+  - {date: "2026-12-19", text: "Corrected the mean absolute error and added the raw counts."}
+  - {date: "2026-12-06", text: "First field draft."}
+disclosure: "An AI assistant wrote this specimen, including the conversations, figures and field notes. Nobody was interviewed. The ledger is here so you can check the arithmetic, not as evidence of a journey."
+newsletter: true
+toc: true
+---
+
+import Callout from '../../components/essay/Callout.astro'
+import PullQuote from '../../components/essay/PullQuote.astro'
+import Sidenote from '../../components/essay/Sidenote.astro'
+import DownloadCard from '../../components/essay/DownloadCard.astro'
+import Plate from '../../components/essay/Plate.astro'
+import Tabs from '../../components/essay/Tabs.astro'
+import Preview from '../../components/essay/Preview.astro'
+import Playground from '../../components/essay/Playground.astro'
+import Experiment from '../../components/essay/Experiment.astro'
+import Journey from '../../components/essay/Journey.astro'
+import { YouTube } from '@astro-community/astro-embed-youtube'
+
+My mother could read a railway platform from the way people held their bags. Both handles in one hand meant there was plenty of time. A strap drawn tight across a chest meant you should finish your tea. When the new board went up, she looked at the forty-two glowing on its face and asked me how old it was.
+
+I told her the contractors had finished on Tuesday. She waited for me to hear the question properly. Across the tracks a man was trying to fold a newspaper against the wind, getting it down to half its size before losing the whole thing again.
+
+## The last seat
+
+<p class="epigraph">“Every passenger brings a different clock.”<br/>— From the imaginary North Line handbook</p>
+
+The number meant *seats left*. It appeared in **heavy type** beside a much smaller ***as of***, followed by a time in grey so faint that I had spent my first week on the job thinking the glass was scratched. We had given <mark>the least durable fact the largest type</mark>.
+
+<Sidenote>01 / This station, its staff and every observation in the ledger are fictional. Times use the station clock.</Sidenote>
+
+The clerk called it <span lang="ur" dir="rtl">آخری نشست</span>, the last seat, even when the train was half empty. Every evening somebody would ask whether a family of five could sit together. He would turn the monitor around and let them inspect the little islands of blue for themselves.[^seats]
+
+<div class="pair translation"><div lang="ur" dir="rtl">گاڑی آنے تک یہاں بیٹھیے۔</div><div>“Sit here until the train comes.”</div></div>
+
+I found a ticket in his drawer printed with <del>guaranteed</del> and, above it, in green pencil, <span class="good">confirmed at issue</span>. That small edit did more work than our entire help screen. A promise had acquired a beginning and an end.
+
+<blockquote><p>“I can sell you a seat. I can’t sell you the one you saw from the stairs.”</p><cite>Mr. Tick Tock, fictional clerk · dummy attribution</cite></blockquote>
+
+Back in the <Preview id="desk" text="station office" href="/writing/kitchen-sink/uses/" note="Uses · A desk inventory, from the brass lamp to the local ledger."/> I pressed <kbd>Ctrl</kbd> + <kbd>K</kbd> to find `observedAt`. The <abbr title="Time to live">TTL</abbr> was recorded in seconds. A label marked <span class="caps">local time</span> sat above a value ending in Z. The operator had added five hours by hand.
+
+For the curious, the [date reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) explains the notation. You can <a href="/sink/readings.csv" download>download my seven readings</a> and call the first observation t<sub>0</sub>. The room in which we argued about it measured all of twelve m<sup>2</sup>.
+
+## A count with a clock
+
+At ten we took up positions at opposite ends of the hall. I stood beneath the board with a notebook. The clerk had the ledger open beside the machine that punched the tickets. We agreed to write once a minute, even if nothing changed. That last instruction felt silly until I tried to remember whether I had looked up at two minutes past.
+
+### The field book
+
+<dl><dt>Observation</dt><dd>A count read from the desk at a known instant.</dd><dt>Display</dt><dd>The last count a passenger could actually see.</dd></dl>
+
+There were three things I could establish without opening the cabinet.
+
+- The face was legible from the stairs.
+- Two lamps told us about the connection.
+  - The upper lamp blinked on receipt.
+  - The lower stayed lit while the screen had power.
+- Neither could be seen from the ticket queue.
+
+<Callout type="note">A powered screen can hold the same digits all night.</Callout>
+
+#### Closing the gap
+
+1. Synchronise the watches at the desk.
+2. Read both surfaces on the minute.
+3. Keep the original sheets separate until the end.
+
+<Callout type="tip">Fold the page lengthwise. Each crease gives your pencil a place to land in the dark.</Callout>
+
+- [x] Record the time of the first sale.
+- [x] Copy the display before the next refresh.
+- [ ] Repeat on a night with a cancellation.
+
+The third item matters. A returned ticket pushes the total up. A family can release an entire row in the time it takes a single customer to choose between the window and the aisle. A steadily falling series flatters almost any policy you might choose.
+
+<Callout type="warning">Never infer a sale from a missing update. The line may simply be quiet.</Callout>
+
+The first time we pulled the cable the upper lamp went dark, as expected. The number held. On reconnection a test packet from the afternoon rolled in ahead of the live one. For the length of a blink the whole train was empty again.
+
+<Callout type="error">Rejected · report 17 arrived behind report 61 for the same departure.</Callout>
+
+<Callout type="success">Reconnected · report 62 accepted. The count resumed at 37.</Callout>
+
+<figure class="passage"><blockquote>“When the telephone fails, enter the hour in the book and place the brass plate over the figures. Leave the destination visible. People coming out of the rain will look for the name first. If they cannot find it they will go to the other platform, and you will have to fetch them back.<br/><br/>Keep the plate on its hook when the telephone is working. It is a small thing and has been used to steady the short leg of the table.”</blockquote><figcaption>Instructions to relief clerks · fictional station circular, §4</figcaption></figure>
+
+<Callout type="editor">The brass plate is invented. I wanted to see what a failure policy might look like as an object you could misplace.</Callout>
+
+<details><summary>Why keep the destination visible?</summary>Its source is the printed working timetable. A broken seat feed tells us nothing about a change of platform.</details>
+
+<Callout type="content note">The next paragraph gives away the ending of the station story.</Callout>
+
+<details class="spoiler"><summary>Reveal the ending</summary>The clerk takes the brass plate home. His kitchen table has the same wobble.</details>
+
+<PullQuote text="A number on a wall is a sentence with the verb missing." share />
+
+<Callout type="key idea">Decide how the display should behave on the first minute nobody can vouch for it.</Callout>
+
+<Callout type="summary">Our first test found two independent problems — an old value could linger, and an older one could replace it.</Callout>
+
+<div class="section-rule" role="separator"><i class="sr-line"></i><span class="sr-mark">◆ ◆ ◆</span><i class="sr-line"></i></div>
+
+## The relay
+
+I had expected the interesting work to be in the radio. Most of it ended up in a function small enough to write on the back of a ticket. It takes a report that has already passed the sequence check and a clock supplied by the caller. Giving the clock its own argument lets us replay an evening in a fraction of a second.
+
+```ts title="platform/display.ts" {3-4} showLineNumbers
+type Report = { seats: number; observedAt: number }
+export function display(report: Report, now: number) {
+  const age = now - report.observedAt
+  if (age < 0 || age >= 120_000) return { kind: 'time', value: report.observedAt }
+  return { kind: 'count', value: report.seats }
+}
+```
+
+The first draft accepted an observation exactly two minutes old. Our clerk read “under two minutes” literally. He caught the discrepancy with a kitchen timer and a theatrical cough.
+
+```diff
+- if (age > 120_000) expire()
++ if (age >= 120_000) expire()
+```
+
+### Replay the evening
+
+The little package below is fictional. In a real checkout I would keep the captured input beside the test that depends on it. Otherwise the next person to clean up the downloads folder also gets to rewrite history.
+
+<Tabs id="install" labels={['npm','pnpm','yarn']}>
+<div slot="npm">
+
+```sh frame="none" showLineNumbers=false
+npm run replay
+```
+
+</div>
+<div slot="pnpm">
+
+```sh frame="none" showLineNumbers=false
+pnpm replay
+```
+
+</div>
+<div slot="yarn">
+
+```sh frame="none" showLineNumbers=false
+yarn replay
+```
+
+</div>
+</Tabs>
+
+```sh frame="none" showLineNumbers=false
+$ node replay.mjs readings.csv
+7 samples · 3 reports · 2 expired readings
+```
+
+<pre class="tree">{'north/\n├── readings.csv\n├── replay.mjs\n└── platform/\n    └── display.ts'}</pre>
+
+<ol class="guide"><li><strong>Load</strong> — keep the rows in observation order.</li><li><strong>Advance</strong> — move the clock sixty seconds per row.</li><li><strong>Compare</strong> — record what a traveller could read.</li></ol>
+
+<figure><img src="/sink/relay.svg" width="560" height="170" loading="lazy" alt="Ticket desk checks freshness. A fresh report shows the count, a stale one shows the time."/><figcaption>Mermaid · decision at each tick</figcaption></figure>
+
+<figure class="architecture"><div class="row"><a href="#desk-note">① Desk</a> → <a href="#wire-note">② Relay</a> → <a href="#sign-note">③ Sign</a></div><ol><li id="desk-note">Stamp at sale.</li><li id="wire-note">Discard repeats within this departure.</li><li id="sign-note">Recheck age every second.</li></ol></figure>
+
+The two drawings answer different questions. The first describes the choice. The second tells the electrician which cabinet to open. We taped the second inside the door, where it acquired a thumbprint and a telephone number by the end of the week.
+
+<div class="pair"><div><small>For local expiry</small>Survives a cut cable. Easy to replay.</div><div><small>Against</small>Another clock to check. More states for the clerk to explain.</div></div>
+
+<dl class="panel"><dt>Decision 04 · context</dt><dd>The radio goes silent between trains.</dd><dt>Decision</dt><dd>Let the board expire its own count.</dd><dt>Consequences</dt><dd>Test clock skew at the start of every shift.</dd></dl>
+
+<div class="timeline"><p><time>22:00</time> · Forty-two on both sheets.</p><p><time>22:03</time> · The relay catches up.</p><p><time>22:06</time> · The last sample arrives.</p></div>
+
+<details open><summary>Display changelog</summary><p><span class="badge">1.1 stable</span> Local expiry</p><p><span class="badge">1.2 beta</span> Clock diagnostics</p><p><span class="badge">1.0 deprecated</span> Hold forever</p></details>
+
+## Six minutes
+
+There is a trap in measuring a display that knows how to go blank. Give it credit for every moment it says nothing and the best possible machine is a square of black paint. I scored the old board first, then counted how many answers we would lose under the new rule.
+
+| Minute | Desk | Old board |
+| --- | ---: | ---: |
+| 0 | 42 | 42 |
+| 3 | 40 | 40 |
+| 6 | 37 | 37 |
+
+Those three observations alone would give the installation a perfect score. They are also the three instants at which the relay happened to transmit. Here is what the sheet looked like with the folds opened out.
+
+<figure class="wide observations">
+<figcaption><span id="observations-label">Full observations</span><span class="scroll-hint">Scroll sideways for more <span aria-hidden="true">→</span></span></figcaption>
+<div class="scroll" role="region" aria-labelledby="observations-label" tabindex="0">
+
+<table>
+  <thead>
+    <tr><th scope="col">Station minute</th><th scope="col">00</th><th scope="col">01</th><th scope="col">02</th><th scope="col">03</th><th scope="col">04</th><th scope="col">05</th><th scope="col">06</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Desk</th><td>42</td><td>41</td><td>41</td><td>40</td><td>39</td><td>38</td><td>37</td></tr>
+    <tr><th scope="row">Old display</th><td>42</td><td>42</td><td>42</td><td>40</td><td>40</td><td>40</td><td>37</td></tr>
+    <tr><th scope="row">Report age (seconds)</th><td>0</td><td>60</td><td>120</td><td>0</td><td>60</td><td>120</td><td>0</td></tr>
+    <tr><th scope="row">Absolute error (seats)</th><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>2</td><td>0</td></tr>
+  </tbody>
+</table>
+
+</div>
+</figure>
+
+For each minute let $e_i = |d_i - s_i|$, the distance between the displayed and recorded counts. We have seven samples because we wrote down both ends of the interval.
+
+$$
+\bar{e} = \frac{1}{7}\sum_{i=0}^{6} e_i = \frac{5}{7} \approx 0.71
+$$
+
+<Callout type="correction" date="2026-12-19">An earlier draft divided by six, the number of elapsed minutes. The denominator is seven observations.</Callout>
+
+<div class="stats"><div>7<small>Samples</small></div><div>3<small>Reports</small></div><div>2<small>Peak error</small></div></div>
+
+<figure><svg viewBox="0 0 420 190" role="img" aria-label="Desk count falls from 42 to 37. The display lags by up to two seats."><path d="M42 25H400M42 95H400M42 165H400" stroke="#564638"/><path d="M42 25L101 53H160L219 81L278 109L337 137L396 165" fill="none" stroke="currentColor" stroke-width="3"/><path d="M42 25H219V81H396V165" fill="none" stroke="#f2b66d" stroke-width="3" stroke-dasharray="7 4"/><g fill="currentColor"><text x="8" y="30">42</text><text x="8" y="170">37</text></g></svg><figcaption>Seats remaining · desk in ivory, old board in dashed gold</figcaption></figure>
+
+<table><caption>Replay benchmark · lowest peak error with at least five answers</caption><thead><tr><th>Policy</th><th>Answers</th><th>Peak</th></tr></thead><tbody><tr><td>Hold</td><td>7</td><td>2</td></tr><tr class="winner"><td>2 min · winner</td><td>5</td><td>1</td></tr><tr><td>1 min</td><td>3</td><td>0</td></tr></tbody></table>
+
+The five-answer minimum was my choice. Move it up by one and the old board wins. You should be able to disagree with that choice without disputing a single figure in the table. I wish more benchmark reports gave me that pleasure.
+
+## The test bench
+
+Try changing the age to 119. The final second is one of those corners of software that two reasonable people will describe in exactly the same words while writing different tests for it.
+
+<Playground source={'const age = 120;\nconsole.log(age < 120 ? "42 seats" : "Last report at 22:00");'} result="Last report at 22:00"/>
+
+### How often should we ask?
+
+Slide the reporting interval towards thirty seconds. The operator pays for each transmission, including the reassuring ones that say nothing has changed. Our quietest hour can cost exactly as much as the rush before the mail train.
+
+<Experiment kind="slider"/>
+
+Now work backwards from the queue. If two people buy a ticket every minute, how many sales can fit between two scheduled reports? Assume they buy one seat apiece and the radio delivers every packet.
+
+<Experiment kind="calculator"/>
+
+### Walk the clock forward
+
+Keep an eye on the second minute. The machine has received no new information. A visible change has to happen anyway. This is the test that failed when I tried to save power by waking the display only on receipt of a message.
+
+<Experiment kind="steps"/>
+
+<Experiment kind="quiz"/>
+
+## Along the wire
+
+<Journey stops={[
+{name:'Desk',text:'A child pushes a coin under the glass. The clerk counts out the change, tears a strip of paper and commits the sale. Somewhere in that sequence a row changes in a database. That instant is the beginning of our clock.'},
+{name:'Relay',text:'The report waits behind a parcel manifest. For forty seconds it sits in a warm steel cupboard above the booking office. If we stamp it on the way out, those forty seconds disappear from the passenger’s account of the evening.'},
+{name:'Platform',text:'The board lights up. We subtract the original time from the station clock. A late message might have only a few seconds of useful life left. A very late one can arrive already too old to show.'}
+]}/>
+
+## Field recordings
+
+The architect sent us an elevation of the hall with every sign drawn at eye level. In the actual building a beam cut across the view from the west stairs. The easiest way to see it was to walk in carrying something too heavy to lift above your knees.
+
+<Plate src="/sink/dusk.svg" alt="Amber sun behind the western columns, with 42 seats on the sign." caption="01 / The view from the stairs" credit="North Line studio · SVG"/>
+
+We made three studies from the same position. Look first at the silhouettes of the supports, then at the empty strip between the train roof and the bottom of the sign. That strip is where the destination had to go.
+
+<Plate size="wide" src="/sink/night.svg" alt="Night sky above a line of lit carriage windows, sign reading 40." caption="02 / Light from the carriages" credit="North Line studio · SVG"/>
+
+<Plate size="bleed" src="/sink/dawn.svg" alt="Morning light behind the hanging departure board, now reading 37." caption="03 / A second shift" credit="North Line studio · SVG"/>
+
+<div class="wide gallery">{['dusk','night','dawn'].map(name=><Plate src={'/sink/'+name+'.svg'} alt={'Station at '+name} caption={name} credit="NL"/>)}</div>
+
+<figure class="wide compare"><img loading="lazy" src="/sink/dawn.svg" alt="After · 37 seats"/><img loading="lazy" src="/sink/dusk.svg" alt="Before · 42 seats"/><input aria-label="Reveal the earlier view" type="range" value="50"/><figcaption>Drag to compare dusk and dawn · North Line</figcaption></figure>
+
+The moving strip is a reconstruction of my notebook. The bell is two seconds of a tone with a long tail. Play them together and you will understand why we eventually took sound out of the display altogether. Every sale sounded like an announcement.
+
+<figure class="wide"><video controls muted loop playsinline preload="none" poster="/sink/night.svg" width="720" height="360" aria-label="Silent loop of seat readings from 42 to 37" src="/sink/loop.mp4"></video><figcaption>Silent loop · 42, 41, 41, 40, 39, 38, 37</figcaption></figure>
+
+<audio controls preload="metadata" aria-label="Reconstructed station bell" src="/sink/bell.mp3"></audio>
+
+<details class="wide"><summary>YouTube player study · external playback on request</summary><YouTube id="M7lc1UVf-VE" poster="/sink/night.svg" title="YouTube demonstration video" playlabel="Load demonstration from YouTube"/></details>
+
+### Loose material
+
+<article class="panel"><small>Bluesky · fictional post</small>“I liked the old sign. When the man climbed the ladder you knew the number was fresh.”<small>@platform.example · 22:11</small></article>
+
+<div class="panel" id="repo"><small>GitHub · repository mockup</small><strong>north-line / relay</strong><p>Replay the evening from a single file.</p><a href="/sink/readings.csv" download>Get fixture ↓</a> · TypeScript · MIT</div>
+
+<div class="panel">
+
+<small>Gist · clock.js · 2 lines</small>
+
+```js
+const minute = 60_000
+const expired = age => age >= 2 * minute
+```
+
+</div>
+
+<details open><summary>Pen · the last lamp</summary><iframe loading="lazy" sandbox="" title="CSS sample and working lamp switch" srcdoc={'<style>body{color:#f4ede3;font:16px monospace;padding:16px}b{color:#98897a}input:checked+b{color:#f2b66d}</style><pre>input:checked + b {\n  color: #f2b66d;\n}</pre><label><input type="checkbox"><b>● Relay lamp</b></label>'}></iframe></details>
+
+<figure><img src="/sink/map.svg" width="640" height="280" loading="lazy" alt="Schematic route from Old Town over the river to North Station"/><figcaption>Old Town branch · fictional street plan</figcaption></figure>
+
+<details><summary>Preview the field sheet · PDF</summary><iframe title="Field sheet PDF" loading="lazy" src="/sink/ledger.pdf"></iframe><a href="/sink/ledger.pdf">Open PDF separately</a></details>
+
+<a class="panel linkcard" href="/writing/kitchen-sink/project/"><small>m-durrani.com · project</small>North Line ↗<br/>The design of a departure board for intermittent connections.</a>
+
+<DownloadCard href="/sink/ledger.pdf" type="PDF"/>
+
+## Other voices
+
+I tried to write the evening down as a bug report. The form gave me three lines for observed behaviour and an unlimited field for the steps needed to reproduce it. Here are six attempts to use the extra space.
+
+### Screenplay
+
+<div class="script"><strong>INT. NORTH STATION — NIGHT</strong><p>A paper cup rolls across the tiles. MINA stops it with the toe of her shoe. Above her the board clicks twice.</p><div>CLERK<br/><em>(without looking up)</em><p>How many of you are travelling?</p></div><div>MINA<p>Depends which of us you ask.</p></div><p class="right">CUT TO:</p></div>
+
+### Poem
+
+<div class="poem">{'The carriage carries off the light\n    one window at a time.\nA man stays on the platform\n    holding out a match\n        to where a face had been.'}</div>
+
+### Short story
+
+By the time the boy learned to write his name the station had changed its own twice. He kept both names in a schoolbook under the bed, each copied from a ticket in the careful purple hand of the same clerk.
+
+<div class="scene" role="separator">⁂</div>
+
+Years later, clearing the room, he found a third ticket slipped between the pages. It had never been punched. On the back someone had worked out the cost of taking a family of five to the sea and bringing four of them home.
+
+### Letter
+
+<div class="letter"><p class="right">North Station, 6 December</p><p>Dear Amma,</p><p>I have put the hour beside the number. You can read both from the first landing now. I tried it with your glasses and had to sit down for a little while afterwards.</p><p>There is a bench where the newspaper stall used to be. The man who sells tea still recognises me by the way I hold the glass.</p><p>With love,<br/>Mina</p></div>
+
+### Messages
+
+<div class="chat"><p><small>22:14 · Desk</small>Can you see the clock?</p><p><small>22:15 · Stairs</small>Yes. Can you see me?</p><p><small>22:16 · Desk</small>Wave the red bag.</p></div>
+
+### Interview
+
+<dl><dt>What did you miss about the wooden board?</dt><dd>The sound. You could be facing the other way and hear somebody changing their mind.</dd><dt>What would you keep from the new one?</dt><dd>The light beneath it. You can see the edge of the step now.</dd></dl>
+
+## Closing time
+
+<dl><dt>Glossary · freshness</dt><dd>The interval during which we are willing to repeat an observation without checking again.</dd></dl>
+
+At half past ten I took the sheets back to the office. The clerk had circled <Preview id="nothing" text="the quiet minute" note="22:02 · the desk still reads 41. The original board still reads 42."/> in red pencil. I thought he had caught another mistake. He wanted to know if he could have the pencil when we were finished.
+
+It was a good pencil, fat enough to grip with cold fingers, with a flat side that kept it from rolling off a sloping desk. He had spent the whole evening watching me use it. I had spent the whole evening watching a clock.
+
+On the way out I found my mother on the new bench, both handles of her bag in one hand. I told her the number was fifty seconds old. She moved the bag to make room for me. We had time for tea.
+
+<div class="scene" aria-label="End of essay">◆</div>
+
+[^seats]: Five free seats can mean five different carriages. This ledger knows nothing about adjacency.

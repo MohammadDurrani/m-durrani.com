@@ -1,83 +1,137 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteName } from '../site';
 ---
 
-<BaseLayout title="404 — Page not found">
-  <div class="error-page">
-    <span class="code">404</span>
-    <h1>Page not found</h1>
-    <p>This page doesn't exist or has been moved. It happens.</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found · {siteName}</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Keep the error page styled even if a stylesheet request fails. -->
+    <style is:inline>
+      :root {
+        color-scheme: dark;
+        --bg: #100d0b;
+        --text: #f4ede3;
+        --muted: #c0b3a5;
+        --accent: #f2b66d;
+        --rule: rgb(244 225 203 / 22%);
+      }
 
-    <a href="/" class="back-link">← Go home</a>
+      *, *::before, *::after { box-sizing: border-box; }
 
-    <nav class="suggestions">
-      Looking for something? Try
-      <a href="/writing">writing</a>,
-      <a href="/software">software</a>, or
-      <a href="/blog">blog</a>.
-    </nav>
-  </div>
-</BaseLayout>
+      body {
+        margin: 0;
+        color: var(--text);
+        background: var(--bg);
+        font-family: Georgia, 'Times New Roman', serif;
+      }
 
-<style>
-  .error-page {
-    display: flex;
-    flex-direction: column;
-    padding: 6rem 0 4rem;
-    max-width: 480px;
-    color: var(--text);
-  }
+      .shell {
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+        width: min(100% - 3rem, 69rem);
+        margin-inline: auto;
+      }
 
-  .code {
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.5rem;
-  }
+      .site-name {
+        padding-block: 1.75rem;
+        border-bottom: 1px solid var(--rule);
+        font: 0.75rem/1.4 'Courier New', monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
 
-  h1 {
-    font-size: 2.5rem;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    margin: 0 0 0.75rem;
-    line-height: 1.1;
-  }
+      .missing {
+        flex: 1;
+        display: grid;
+        align-content: center;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        grid-template-areas: 'copy code';
+        align-items: center;
+        gap: clamp(2rem, 6vw, 5rem);
+        padding-block: clamp(3.5rem, 10svh, 8rem);
+      }
 
-  p {
-    color: var(--muted);
-    margin: 0 0 2rem;
-  }
+      .error-code {
+        grid-area: code;
+        margin: 0;
+        padding-block: 0.13em 0.18em;
+        border-block: 1px solid var(--rule);
+        color: var(--accent);
+        font-size: clamp(5.5rem, 16vw, 13rem);
+        line-height: 0.9;
+        letter-spacing: -0.09em;
+        text-align: center;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
 
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.875rem;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.4rem 0.75rem;
-    width: fit-content;
-    text-decoration: none;
-    transition: border-color 0.15s, color 0.15s;
-  }
+      .copy { grid-area: copy; }
 
-  .back-link:hover {
-    border-color: var(--accent);
-  }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 5.5vw, 5.25rem);
+        font-weight: 400;
+        line-height: 1.04;
+        letter-spacing: -0.055em;
+        text-wrap: balance;
+      }
 
-  .suggestions {
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
+      .copy p {
+        max-width: 29ch;
+        margin: 1.125rem 0 2rem;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.6vw, 1.125rem);
+        line-height: 1.65;
+      }
 
-  .suggestions a {
-    color: var(--text);
-    text-underline-offset: 3px;
-  }
-</style>
+      .home-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        min-height: 3rem;
+        padding: 0.625rem 1.1rem;
+        border: 1px solid var(--accent);
+        color: var(--bg);
+        background: var(--accent);
+        font: 700 0.8125rem/1.3 'Courier New', monospace;
+        text-decoration: none;
+      }
+
+      .home-link:hover { color: var(--accent); background: var(--bg); }
+      .home-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+      @media (max-width: 42rem) {
+        .missing {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: 'code' 'copy';
+          gap: 2.25rem;
+        }
+
+        .error-code {
+          font-size: clamp(5rem, 23vw, 8rem);
+          text-align: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="site-name">{siteName}</header>
+      <main class="missing" aria-labelledby="error-heading">
+        <p class="error-code" aria-hidden="true">404</p>
+        <div class="copy">
+          <h1 id="error-heading">Page not found</h1>
+          <p>The address may be incorrect, or the page may have moved.</p>
+          <a class="home-link" href="/"><span aria-hidden="true">←</span> Back to home</a>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

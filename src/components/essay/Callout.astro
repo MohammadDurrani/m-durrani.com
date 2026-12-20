@@ -1,0 +1,27 @@
+---
+// A labelled aside. Omit the whole component when there is no copy.
+interface Props {
+  type:
+    | 'note'
+    | 'tip'
+    | 'warning'
+    | 'error'
+    | 'success'
+    | 'editor'
+    | 'summary'
+    | 'key idea'
+    | 'correction'
+    | 'content note'
+  date?: string
+}
+const { type, date } = Astro.props
+---
+
+{Astro.slots.has('default') && (
+  <aside class="note" data-kind={type}>
+    <strong class="note-label">
+      {type === 'editor' ? 'Editor’s note' : type} {date && <time datetime={date}> · {date}</time>}
+    </strong>
+    <slot />
+  </aside>
+)}

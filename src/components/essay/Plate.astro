@@ -1,0 +1,31 @@
+---
+// Captioned 2:1 plate. Zoom is progressive, with a direct image link as fallback.
+interface Props {
+  src: string
+  alt: string
+  caption: string
+  credit: string
+  size?: 'wide' | 'bleed'
+}
+const { src, alt, caption, credit, size } = Astro.props
+---
+
+<figure class:list={['plate', size]}>
+  <a href={src} class="zoom">
+    <img src={src} alt={alt} loading="lazy" width="1200" height="600" />
+  </a>
+  <figcaption>
+    {caption} · {credit}
+  </figcaption>
+</figure>
+<script>
+  import mediumZoom from 'medium-zoom'
+  const zoom = mediumZoom('.zoom img', { background: '#100d0bf5', margin: 16 })
+  document.querySelectorAll<HTMLAnchorElement>('.zoom').forEach(
+    (a) =>
+      (a.onclick = (e) => {
+        if (!e.detail) zoom.toggle({ target: a.querySelector('img')! })
+        e.preventDefault()
+      }),
+  )
+</script>

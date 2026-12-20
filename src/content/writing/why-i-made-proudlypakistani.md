@@ -5,6 +5,7 @@ date: "2026-04-09"
 tag: "Blog"
 legacyBlogUrl: true
 draft: true
+toc: false
 ---
 
 <p class="body drop-cap">I think of <a href="https://proudlypakistani.com" target="_blank" rel="noopener noreferrer">ProudlyPakistani</a> as four things in one place: an online store, a magazine, a learning portal, and a media company. Each gives people a different way to discover something from Pakistan.</p>

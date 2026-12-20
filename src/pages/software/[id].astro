@@ -1,6 +1,7 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import ContentLayout from '../../layouts/ContentLayout.astro';
+import EnhancedContentLayout from '../../layouts/EnhancedContentLayout.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('software', ({ data }) => import.meta.env.DEV || !data.draft);
@@ -11,11 +12,37 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const { website, relatedWriting, extras, toc, ...data } = entry.data;
+const contents = toc ? headings : undefined;
+const relatedArticle = relatedWriting && await getEntry(relatedWriting);
+const article = relatedArticle && (import.meta.env.DEV || !relatedArticle.data.draft) ? relatedArticle : undefined;
 ---
 
-<ContentLayout title={entry.data.title} description={entry.data.description} tag="Software">
-  <div class="wrap">
+{extras ? <EnhancedContentLayout data={{ ...data, ...extras }} tag="Software" headings={contents}>
+  <Content />
+  {(website || article) && (
+    <nav class="ref-list" aria-label="Project links">
+      {website && <a class="ref-link" href={website} target="_blank" rel="noopener noreferrer">Visit {data.title}</a>}
+      {article && <a class="related-writing" href={`/writing/${article.id}`}>{article.data.title}</a>}
+    </nav>
+  )}
+</EnhancedContentLayout> : <ContentLayout {...data} tag="Software" headings={contents}>
+  <article class="reading-grid">
     <Content />
-  </div>
-</ContentLayout>
+    {(website || article) && (
+      <nav class="ref-list" aria-label="Project links">
+        {website && <a class="ref-link" href={website} target="_blank" rel="noopener noreferrer">Visit {entry.data.title}</a>}
+        {article && <a class="related-writing" href={`/writing/${article.id}`}>{article.data.title}</a>}
+      </nav>
+    )}
+  </article>
+</ContentLayout>}
+
+<style>
+.related-writing {
+  width: fit-content;
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+</style>

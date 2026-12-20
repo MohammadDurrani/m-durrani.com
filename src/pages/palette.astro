@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { siteName } from '../site'
 
 const colors = [
   { token: '--accent', label: 'Amber', usage: 'First name, section labels, links, arrows, and focus.' },
@@ -14,10 +15,10 @@ const surfaces = [
   { token: '--border', label: 'Border', usage: 'Dividers and outlines.' },
 ]
 ---
-<BaseLayout title="Site Palette — Mohammad Durrani" description="A visual reference for the site's colors." noindex>
+<BaseLayout title={`Site Palette — ${siteName}`} description="A visual reference for the site's colors." noindex>
   <main class="page">
     <div class="wrap palette">
-      <a class="back" href="/">← Mohammad Durrani</a>
+      <a class="back" href="/">← {siteName}</a>
       <h1>Site palette</h1>
 
       <dl class="swatches">
@@ -39,10 +40,9 @@ const surfaces = [
         <h2 id="in-context" class="section-label">In context</h2>
         <figure>
           <div class="example">
-            <p class="section-label">Writing</p>
-            <h3>Notes on making things</h3>
-            <p class="metadata">Essay · 14 March 2026</p>
-            <p class="body">I build software and write about how it came together. <a href="/">Browse the site</a>.</p>
+            <p class="section-label">Software</p>
+            <h3>Terminal Chess</h3>
+            <p class="body">Play chess in your terminal. <a href="/">Browse the site</a>.</p>
           </div>
           <figcaption>Dimmer caption below a card using <code>--surface</code> and <code>--border</code>.</figcaption>
         </figure>
@@ -105,8 +105,7 @@ const surfaces = [
   }
 
   .name { display: block; font: 16px Georgia, serif; }
-  dt code, .metadata { color: var(--muted); font: 12px 'Courier New', monospace; }
-  dt code { display: block; margin-top: 4px; }
+  dt code { display: block; margin-top: 4px; color: var(--muted); font: 12px 'Courier New', monospace; }
   dd { margin-top: 8px; font-size: 13px; }
 
   .example {
@@ -117,7 +116,6 @@ const surfaces = [
 
   .example .section-label { margin-bottom: 8px; }
   .example h3 { margin-bottom: 8px; font-size: 26px; }
-  .metadata { margin-bottom: 12px; line-height: 1.5; }
   .example .body { margin-bottom: 0; }
   figcaption { padding: 0; text-align: left; }
 

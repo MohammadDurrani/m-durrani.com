@@ -1,39 +1,57 @@
 ---
 import BaseLayout from './BaseLayout.astro'
+import type { MarkdownHeading } from 'astro'
 import SiteFooter from '../components/SiteFooter.astro'
+import { siteName } from '../site'
+import '../styles/reading.css'
 
 interface Props {
+  noindex?: boolean
   title: string
   subtitle?: string
   date?: string           // omit for software pages
   tag?: string            // e.g. "Essay" | "Story" | "Blog" | "Software"
   description?: string
+  headings?: MarkdownHeading[]
 }
 
-const { title, subtitle, date, tag, description } = Astro.props
+const { title, subtitle, date, tag, description, headings = [] } = Astro.props
+const contents = headings.filter(({ depth, slug }) => depth === 2 && slug !== 'footnote-label')
 
 // Format date e.g. "14 March 2026"
 const formattedDate = date
   ? new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
   : null
 ---
-<BaseLayout title={`${title} — Mohammad Durrani`} description={description ?? subtitle}>
-  <div class="page">
-    <div class="wrap">
-      <a href="/" class="back">← Mohammad Durrani</a>
+<BaseLayout title={`${title} — ${siteName}`} description={description ?? subtitle} noindex={Astro.props.noindex}>
+  <div class="page content-page">
+    <main>
+      <div class="wrap">
+        <a href="/" class="back">← {siteName}</a>
 
-      <div class="post-meta">
-        {tag && <span class="tag">{tag}</span>}
-        {formattedDate && <time datetime={date} class="date">{formattedDate}</time>}
+        <div class="post-meta">
+          {tag && <span class="tag">{tag}</span>}
+          {formattedDate && <time datetime={date} class="date">{formattedDate}</time>}
+          <slot name="metadata" />
+        </div>
+
+        <h1 class="title">{title}</h1>
+        {subtitle && <p class="subtitle">{subtitle}</p>}
+        <div class="title-rule"></div>
+        {contents.length > 0 && (
+          <nav class="contents" aria-label="Page contents">
+            <details>
+              <summary>Contents</summary>
+              <ul>
+                {contents.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+              </ul>
+            </details>
+          </nav>
+        )}
       </div>
 
-      <h1 class="title">{title}</h1>
-      {subtitle && <p class="subtitle">{subtitle}</p>}
-      <div class="title-rule"></div>
-    </div>
-
-    <!-- Page body goes here. Wide images/embeds must break out of .wrap themselves. -->
-    <slot />
+      <slot />
+    </main>
 
     <div class="wrap">
       <SiteFooter showBackArrow />
@@ -46,7 +64,7 @@ const formattedDate = date
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 40px 0 48px;
+  padding: 40px 0 44px;
   font-family: 'Courier New', monospace;
   font-size: 10px;
   letter-spacing: 0.18em;
@@ -60,8 +78,9 @@ const formattedDate = date
 .post-meta {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 18px;
 }
 .tag {
   font-family: 'Courier New', monospace;
@@ -69,8 +88,6 @@ const formattedDate = date
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 4px 10px;
 }
 .date {
   font-family: 'Courier New', monospace;
@@ -79,27 +96,62 @@ const formattedDate = date
   color: var(--muted);
 }
 
+main :global(:is(h1, h2, h3, h4, h5, h6)) {
+  color: var(--accent);
+}
+
 h1.title {
-  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
-  font-size: clamp(32px, 5vw, 46px);
+  font-family: var(--book);
+  font-size: clamp(26px, 4vw, 36px);
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.02em;
-  color: var(--text);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .subtitle {
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 16px;
   line-height: 1.7;
   color: var(--muted);
-  margin-bottom: 40px;
+  margin-bottom: 22px;
   max-width: 480px;
 }
 .title-rule {
   width: 100%;
   height: 1px;
   background: var(--border);
-  margin-bottom: 48px;
+  margin-bottom: 32px;
+}
+.contents {
+  margin-bottom: 24px;
+  font: 13px/1.6 'Courier New', monospace;
+}
+.title-rule:has(+ .contents) {
+  margin-bottom: 24px;
+}
+.contents summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.contents ul {
+  margin-top: 8px;
+  padding-inline-start: 20px;
+}
+.contents a {
+  color: var(--muted);
+  text-underline-offset: 3px;
+}
+.contents a:hover,
+.contents a:focus-visible {
+  color: var(--accent);
+}
+@media (max-width: 600px) {
+  .back { padding: 36px 0 26px; }
+  .title-rule { margin-bottom: 24px; }
+}
+@media print {
+  .contents { display: none; }
 }
 </style>

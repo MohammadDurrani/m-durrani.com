@@ -1,0 +1,22 @@
+---
+// Local public asset with its actual size at build time.
+import { statSync } from 'node:fs'
+interface Props {
+  href: string
+  type: string
+}
+const { href, type } = Astro.props
+const bytes = statSync('public' + href).size
+---
+
+<div class="panel row">
+  <span>
+    {href.split('/').pop()}
+    <small>
+      {type} · {(bytes / 1024).toFixed(1)} KB
+    </small>
+  </span>
+  <a download href={href}>
+    Download ↓
+  </a>
+</div>

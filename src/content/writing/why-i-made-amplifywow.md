@@ -5,6 +5,7 @@ date: "2025-11-26"
 tag: "Blog"
 legacyBlogUrl: true
 draft: true
+toc: false
 ---
 
 <p class="body drop-cap">Every developer eventually hits a point where their hobbies collide with their profession. For me, that collision resulted in AmplifyWoW. I had spent years managing my World of Warcraft character stable using a convoluted series of Google Sheets that were as brittle as they were ugly.</p>

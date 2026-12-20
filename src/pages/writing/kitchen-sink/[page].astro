@@ -1,0 +1,76 @@
+---
+import ContentLayout from '../../../layouts/ContentLayout.astro'
+import { pages } from '../../../specimen-pages'
+import Plate from '../../../components/essay/Plate.astro'
+import '../../../styles/specimen.css'
+export function getStaticPaths() {
+  return import.meta.env.DEV ? Object.keys(pages).map((page) => ({ params: { page } })) : []
+}
+const key = Astro.params.page!
+const p = pages[key]
+const base = '/writing/kitchen-sink/'
+---
+
+<ContentLayout {...p} tag="Page study" noindex>
+  <div id="sink">
+    <article class="reading-grid">
+      {key === 'writing' && (
+        <div class="actions">
+          {['Type', 'Year'].map((name, i) => (
+            <label>
+              {name}{' '}
+              <select>
+                <option value="">All</option>
+                {Array.from(new Set(p.rows.map(([s]) => s.split(' · ')[i]))).map((value) => (
+                  <option>{value}</option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+      )}
+      {p.rows.map(([label, value]) => (
+        <section class="sample" data-row={label}>
+          <small>{label}</small>
+          {value}
+        </section>
+      ))}
+      {key === 'project' && (
+        <>
+          <div class="actions">
+            <span class="badge">Astro</span>
+            <span class="badge">TypeScript</span>
+          </div>
+          <div class="actions">
+            {['Repo', 'Demo', 'Live'].map((label, i) => (
+              <a class="badge" href={base + ['#repo', '#the-test-bench', '#the-last-seat'][i]}>
+                {label} ↗
+              </a>
+            ))}
+          </div>
+        </>
+      )}
+      {key === 'gallery' && (
+        <div class="gallery">
+          {['dusk', 'night', 'dawn'].map((name) => (
+            <Plate
+              src={'/sink/' + name + '.svg'}
+              alt={'Platform at ' + name}
+              caption={name}
+              credit="North Line"
+            />
+          ))}
+        </div>
+      )}
+      <a href={base}>← Kitchen sink</a>
+    </article>
+  </div>
+</ContentLayout>
+<script>
+  const filters = Array.from(document.querySelectorAll('select'))
+  for (const filter of filters)
+    filter.onchange = () => {
+      for (const row of document.querySelectorAll<HTMLElement>('[data-row]'))
+        row.hidden = filters.some((f, i) => f.value && row.dataset.row!.split(' · ')[i] !== f.value)
+    }
+</script>

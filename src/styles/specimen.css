@@ -1,0 +1,585 @@
+/* Reader enhancements and components used by the article lab. */
+body:has(#sink) {
+  --sage: #bbd3af;
+  --rust: #efaa90;
+  --paper: #1d1712;
+  color-scheme: dark;
+}
+body:has(#sink)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 155 155' width='155' height='155' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h155v155H0z'/%3E%3C/svg%3E");
+}
+body:has(#sink) .post-meta .date {
+  font: 11px var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+#sink h4 {
+  font-size: 1.1em;
+  font-style: italic;
+}
+#sink [id] {
+  scroll-margin-top: 65px;
+}
+#sink li::marker,
+#sink dt,
+#sink .scene,
+#sink .winner,
+#sink output {
+  color: var(--accent);
+}
+#sink dd + dt,
+#sink :is(.script, .letter, .chat, .passage, details) p {
+  margin-top: 1em;
+}
+#sink .task-list-item {
+  list-style: none;
+}
+#sink .task-list-item input {
+  margin-left: -1.4em;
+}
+#sink .caps {
+  font-variant: small-caps;
+  letter-spacing: 0.09em;
+}
+#sink mark {
+  color: inherit;
+  background: linear-gradient(transparent 13%, #674421 13% 91%, transparent 91%);
+}
+#sink :is(kbd, p code, .badge) {
+  font: 0.8em var(--mono);
+  border: 1px solid var(--border);
+  padding: 2px 5px;
+  background: var(--surface);
+  color: var(--accent);
+}
+#sink kbd {
+  border-bottom-width: 3px;
+}
+#sink abbr {
+  text-decoration: none;
+  cursor: help;
+  color: var(--accent);
+}
+#sink a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+#sink a[href^='http']::after {
+  content: ' ↗';
+  font: 12px var(--mono);
+}
+#sink [lang='ur'] {
+  font-size: 1.15em;
+  line-height: 2;
+}
+#sink [data-kind='success'] {
+  --tone: var(--sage);
+}
+#sink :is([data-kind='warning'], [data-kind='error']) {
+  --tone: var(--rust);
+}
+#sink .note[data-kind],
+#sink #afterword .note {
+  padding: 0.2em 0 0.2em 0.9em;
+  background: none;
+  border: 0;
+  border-inline-start: 1px solid var(--tone, var(--border));
+  font: 0.93em/1.65 var(--book);
+  color: var(--muted);
+}
+#sink .note-label {
+  color: var(--tone, var(--accent));
+  font-size: 11px;
+}
+#sink :is(small, figcaption, cite, caption, .side) {
+  display: block;
+  font: 12px/1.65 var(--mono);
+  color: var(--muted);
+  letter-spacing: 0.025em;
+}
+#sink small {
+  margin: 6px 0;
+  color: var(--accent);
+}
+#sink .side {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+#sink blockquote {
+  hanging-punctuation: first last;
+}
+#sink blockquote p {
+  opacity: 1;
+  color: var(--muted);
+  font-family: var(--book);
+}
+#sink .passage blockquote {
+  margin: 0;
+  padding: 0 6%;
+  border: 0;
+  font-size: 0.95em;
+  color: var(--muted);
+}
+#sink .pull {
+  font: italic 1.3em/1.5 var(--book);
+  text-align: center;
+  color: var(--muted);
+  padding: 1em 0;
+  text-wrap: balance;
+}
+#sink .epigraph,
+.poem {
+  font-style: italic;
+  margin-left: 8%;
+  color: var(--muted);
+}
+#sink .scene {
+  text-align: center;
+  margin-block: 1em 2em;
+}
+#sink .panel,
+#sink .architecture,
+#sink .sample,
+#sink .script,
+#sink .letter {
+  display: block;
+  padding: 1em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+#sink .sample[hidden] {
+  display: none;
+}
+#sink .pair,
+#sink .gallery,
+#sink .stats {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+#sink .pair > * {
+  padding: 14px 0;
+  border-block: 1px solid var(--border);
+}
+#sink .stats,
+#sink .gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#sink .stats {
+  font-size: 1.4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#sink .gallery figcaption {
+  padding: 0;
+  font-size: 11px;
+}
+#sink :is(img, video, svg, iframe) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+#sink iframe {
+  border: 0;
+  height: 200px;
+}
+#sink iframe[src$='pdf'] {
+  height: 460px;
+}
+#sink lite-youtube iframe {
+  height: 100%;
+  max-width: none;
+}
+#sink .wide lite-youtube {
+  margin-top: 0.75em;
+}
+#sink .zoom {
+  display: block;
+}
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 30;
+}
+#sink .compare {
+  position: relative;
+}
+#sink .compare img + img {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+}
+#sink input[type='range'] {
+  width: 100%;
+  display: block;
+  margin-top: 12px;
+}
+#sink :is(table, .tree, .script, textarea, output) {
+  font: 14px/1.65 var(--mono);
+}
+#sink table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+#sink :is(th, td) {
+  padding: 0.7em 0.5em;
+  border-bottom: 1px solid var(--border);
+}
+#sink th {
+  color: var(--muted);
+}
+#sink .observations table {
+  min-width: 46.25rem;
+  table-layout: fixed;
+}
+#sink .observations tr > :first-child {
+  width: 10.5rem;
+  font-weight: normal;
+}
+#sink .observations tr > :not(:first-child) {
+  text-align: center;
+}
+#sink .observations {
+  container-type: inline-size;
+}
+#sink .observations figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1em;
+  padding-bottom: 0.6em;
+  border-bottom: 1px solid var(--border);
+}
+#sink .observations .scroll {
+  scrollbar-color: var(--dimmer) var(--bg);
+}
+#sink .scroll-hint {
+  display: none;
+}
+@container (width < 46.25rem) {
+  #sink .scroll-hint {
+    display: inline;
+    color: var(--accent);
+  }
+  #sink .observations tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    background: var(--bg);
+    box-shadow: 1px 0 var(--border);
+  }
+}
+#sink :is(.scroll, .katex-display, .tree, .expressive-code) {
+  overflow-x: auto;
+}
+#sink .expressive-code pre {
+  margin: 0;
+}
+#sink .expressive-code code {
+  opacity: 1;
+}
+#sink .katex {
+  font-size: 1.06em;
+}
+#sink .winner,
+[aria-selected='true'],
+[aria-pressed='true'] {
+  background: var(--surface);
+}
+#sink .timeline,
+#sink .guide {
+  border-left: 1px solid var(--accent);
+  padding-left: 2em;
+}
+#sink .guide li + li {
+  margin-top: 1em;
+}
+#sink .journey figure {
+  position: sticky;
+  top: 48px;
+  background: var(--bg);
+  z-index: 2;
+}
+#sink .journey svg {
+  max-height: 32vh;
+  font-size: 15px;
+  fill: var(--muted);
+}
+#sink .journey .lit {
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+.reading #sink .journey p {
+  padding: 6vh 0 30vh;
+}
+#sink .poem {
+  white-space: pre-wrap;
+}
+#sink .right {
+  text-align: right;
+}
+#sink .script div {
+  width: 68%;
+  margin: 1.6em auto;
+  text-align: center;
+}
+#sink .script div p {
+  text-align: left;
+  margin: 0;
+}
+#sink .chat p {
+  background: var(--surface);
+  padding: 0.65em 1em;
+  width: 84%;
+}
+#sink .chat p:nth-child(even) {
+  margin-left: auto;
+}
+#sink #afterword {
+  display: grid;
+  gap: 1em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--border);
+}
+#sink #afterword .note {
+  margin: 0;
+}
+#sink #afterword .afterword-links {
+  padding-inline-start: 1em;
+}
+#sink #afterword .afterword-details {
+  border-block-start: 1px solid var(--border);
+}
+#sink #afterword details {
+  border-block-start: 0;
+  padding-block: 0.6em;
+}
+#sink #afterword details[open] > summary {
+  margin-bottom: 0.65em;
+}
+#sink #afterword details section + section {
+  margin-top: 0.75em;
+}
+#sink .footnotes {
+  font-size: 0.88em;
+}
+#sink .preview [popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(285px, 90vw);
+  padding: 14px;
+  font: 14px/1.6 var(--book);
+  background: var(--paper);
+  border: 1px solid var(--accent);
+  color: var(--text);
+}
+#sink .preview button {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  background: var(--surface);
+}
+#sink .row,
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#sink .row {
+  justify-content: space-between;
+}
+#sink :is(button, select, clipboard-copy, input, textarea) {
+  font: 13px/1.5 var(--mono);
+  padding: 8px 10px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  color: var(--text);
+  max-width: 100%;
+  accent-color: var(--accent);
+}
+#sink :is(button, summary, select, clipboard-copy) {
+  cursor: pointer;
+}
+#sink :is(button, clipboard-copy):hover,
+#sink :is([aria-selected='true'], [aria-pressed='true']) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#sink button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+#sink textarea,
+#sink output {
+  width: 100%;
+  display: block;
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+#sink fieldset {
+  border: none;
+  min-width: 0;
+}
+#sink label {
+  display: block;
+  margin-block: 0.5em;
+}
+#sink details {
+  border-block: 1px solid var(--border);
+  padding: 0.8em 0;
+}
+#sink summary {
+  color: var(--accent);
+}
+#sink .spoiler:not([open]) summary::after {
+  content: '  ▰▰▰▰';
+  filter: blur(4px);
+}
+#sink [role='tabpanel'] {
+  margin-top: 14px;
+}
+#sink .heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+#sink .heading-row > :is(h2, h3, h4) {
+  font-weight: inherit;
+}
+#sink .heading-row > clipboard-copy {
+  opacity: 0;
+  flex: 0 0 2rem;
+  padding: 0;
+  font: 13px/2rem var(--mono);
+  text-align: center;
+  border: 0;
+  background: none;
+  color: var(--accent);
+}
+#sink .heading-row:is(:hover, :focus-within) > clipboard-copy {
+  opacity: 1;
+}
+@media (hover: none) {
+  #sink .heading-row > clipboard-copy {
+    opacity: 1;
+    color: var(--dimmer);
+  }
+}
+#sink #progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  z-index: 22;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+#sink #selection {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 12;
+  padding: 12px;
+  font: 13px var(--mono);
+  background: var(--paper);
+}
+html:not(.reading) :is(.enhanced, clipboard-copy, [role='tablist']) {
+  display: none;
+}
+html:not(.reading) #sink :is(.journey figure) {
+  position: static;
+}
+html:not(.reading) #sink :is(.expressive-code .copy, .compare input) {
+  display: none;
+}
+html:not(.reading) #sink [data-demo] :is(input, textarea) {
+  pointer-events: none;
+}
+html:not(.reading) #sink [data-demo] input[type='range'] {
+  display: none;
+}
+@media (min-width: 1100px) {
+  #sink .side {
+    grid-column: full;
+    position: relative;
+    justify-self: end;
+    height: 0;
+    width: 165px;
+    right: calc(50% - 520px);
+    margin: 0;
+  }
+}
+@media (max-width: 600px) {
+  #sink .script div {
+    width: 86%;
+  }
+  #sink :is(td, th) {
+    padding: 0.55em 0.32em;
+  }
+  #sink :is(.row, .architecture) {
+    font-size: 0.9em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#sink) * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  body:has(#sink),
+  #sink {
+    --text: #111;
+    --muted: #333;
+    --accent: #543414;
+    --bg: white;
+    --border: #ccc;
+    --paper: white;
+    --size: 11pt;
+    color-scheme: light;
+  }
+  body:has(#sink)::before,
+  #sink :is(#progress, button, clipboard-copy, form, audio, video, iframe, input),
+  .back,
+  .page > .wrap {
+    display: none !important;
+  }
+  #sink .journey figure {
+    position: static;
+  }
+  .reading #sink .journey p {
+    padding: 0;
+  }
+  #sink :is(figure, table, .note, pre) {
+    break-inside: avoid;
+  }
+  #sink .scroll table {
+    min-width: 0;
+    font-size: 9pt;
+  }
+  #sink .scroll-hint {
+    display: none;
+  }
+  #sink .side {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  #sink [role='tabpanel'] {
+    display: block !important;
+  }
+  #sink pre {
+    white-space: pre-wrap;
+  }
+}

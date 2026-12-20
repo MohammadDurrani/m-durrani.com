@@ -1,0 +1,72 @@
+---
+// Opt in with a short, synchronous JavaScript example and its static output.
+interface Props {
+  source: string
+  result: string
+}
+const { source, result } = Astro.props
+---
+
+<div class="panel lab">
+  <label>
+    JavaScript<textarea spellcheck="false" rows="5">{source}</textarea>
+  </label>
+  <div class="actions enhanced">
+    <button>Run</button>
+    <button>Format</button>
+    <button>Reset</button>
+  </div>
+  <small>Console</small>
+  <output>{result}</output>
+</div>
+<script>
+  for (const lab of document.querySelectorAll('.lab')) {
+    const editor = lab.querySelector('textarea')!,
+      out = lab.querySelector('output')!
+    const [run, format, reset] = lab.querySelectorAll('button')
+    const original = out.textContent
+    let frame: HTMLIFrameElement | undefined
+    let timer: number
+    const stop = () => {
+      frame?.remove()
+      frame = undefined
+      clearTimeout(timer)
+    }
+    window.addEventListener('message', (e) => {
+      if (frame && e.source === frame.contentWindow && typeof e.data === 'string') {
+        out.textContent = e.data.slice(0, 3000)
+        stop()
+      }
+    })
+    reset.onclick = () => {
+      stop()
+      editor.value = editor.defaultValue
+      out.textContent = original
+    }
+    format.onclick = async () => {
+      // @ts-ignore browser build has no declarations
+      const { default: beautify } = await import('js-beautify/js/lib/beautify.js')
+      editor.value = beautify.js_beautify(editor.value, { indent_size: 2 })
+    }
+    run.onclick = () => {
+      stop()
+      frame = document.createElement('iframe')
+      frame.hidden = true
+      frame.sandbox.add('allow-scripts')
+      const source = JSON.stringify(editor.value).replaceAll('<', '\\u003c')
+      frame.srcdoc = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:">
+   <script>
+    const worker=new Worker(URL.createObjectURL(new Blob([
+     'const logs=[];console.log=(...args)=>logs.push(args.join(" "));\\n',${source},'\\npostMessage(logs.join("\\\\n")||"No output")'
+    ],{type:'text/javascript'})))
+    worker.onmessage=e=>parent.postMessage(String(e.data),'*')
+    worker.onerror=e=>parent.postMessage(e.message,'*')
+   <\/script>`
+      lab.append(frame)
+      timer = window.setTimeout(() => {
+        stop()
+        out.textContent = 'Time limit reached.'
+      }, 2500)
+    }
+  }
+</script>

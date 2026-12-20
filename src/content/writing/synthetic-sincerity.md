@@ -4,6 +4,7 @@ subtitle: "On the automation of human connection and what it means for digital e
 date: "2026-04-09"
 tag: "Essay"
 draft: true
+toc: false
 ---
 
 <p class="body drop-cap">There is a peculiar dissonance in receiving a perfectly worded, highly empathetic response from a machine. It feels entirely correct, structurally sound, yet hollow at its core. This is what I have come to call synthetic sincerity.</p>

@@ -10,5 +10,5 @@ export async function getStaticPaths() {
   }));
 }
 
-return Astro.redirect(`/writing/${Astro.params.id}`, 301);
+return Astro.redirect(`/writing/${Astro.params.id}/`, 301);
 ---

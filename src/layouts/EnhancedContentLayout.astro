@@ -1,0 +1,51 @@
+---
+// Shared optional reader features for writing, software and the specimen.
+import type { MarkdownHeading } from 'astro'
+import type { ComponentProps } from 'astro/types'
+import ContentLayout from './ContentLayout.astro'
+import Endnotes from '../components/essay/Endnotes.astro'
+import 'katex/dist/katex.min.css'
+import '../styles/specimen.css'
+
+interface Props {
+  data: ComponentProps<typeof Endnotes>['data'] & { subtitle?: string; description?: string }
+  headings?: MarkdownHeading[]
+  tag: string
+  noindex?: boolean
+}
+
+const { data: d, headings, tag, noindex } = Astro.props
+---
+
+<ContentLayout
+  title={d.title}
+  subtitle={d.subtitle}
+  description={d.description}
+  date={d.date}
+  tag={tag}
+  headings={headings}
+  noindex={noindex}
+>
+  <Fragment slot="metadata">
+    {d.updated && (
+      <time class="date" datetime={d.updated}>
+        Updated {d.updated}
+      </time>
+    )}
+  </Fragment>
+  <div id="sink" data-heading-links={d.headingLinks ? '' : undefined}>
+    {d.progress && <div id="progress"></div>}
+    <article class="reading-grid">
+      <slot />
+      <Endnotes data={d} />
+    </article>
+    {d.selectionShare && (
+      <div id="selection" hidden>
+        <clipboard-copy>Copy excerpt</clipboard-copy> <a>Share by email</a>
+      </div>
+    )}
+  </div>
+</ContentLayout>
+<script>
+  import '../specimen-reader'
+</script>

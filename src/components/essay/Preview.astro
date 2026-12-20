@@ -1,0 +1,49 @@
+---
+// Inline annotation or internal link with a keyboard-accessible description.
+interface Props {
+  text: string
+  note: string
+  href?: string
+  id: string
+}
+const { text, note, href, id } = Astro.props
+---
+
+<span class="preview">
+  {href ? (
+    <a href={href} aria-describedby={id}>
+      {text}
+    </a>
+  ) : (
+    <button aria-describedby={id} popovertarget={id}>
+      {text}
+    </button>
+  )}
+  <span id={id} popover="auto" role="tooltip">
+    {note}
+  </span>
+</span>
+<script>
+  for (const item of document.querySelectorAll('.preview')) {
+    const trigger = item.firstElementChild as HTMLElement,
+      tip = item.lastElementChild as HTMLElement
+    if (!tip.showPopover) continue
+    if (trigger.tagName === 'BUTTON')
+      trigger.onclick = (e) => {
+        e.preventDefault()
+        show()
+      }
+    const show = () => {
+      tip.showPopover()
+      const box = trigger.getBoundingClientRect()
+      tip.style.left = Math.max(8, Math.min(box.left, innerWidth - tip.offsetWidth - 12)) + 'px'
+      tip.style.top =
+        (box.bottom + tip.offsetHeight < innerHeight ? box.bottom : box.top - tip.offsetHeight) + 'px'
+    }
+    trigger.addEventListener('focus', show)
+    trigger.addEventListener('blur', () => tip.hidePopover())
+    item.addEventListener('mouseenter', show)
+    item.addEventListener('mouseleave', () => tip.hidePopover())
+    window.addEventListener('scroll', () => tip.hidePopover(), { passive: true })
+  }
+</script>

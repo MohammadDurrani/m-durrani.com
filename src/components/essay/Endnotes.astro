@@ -1,0 +1,129 @@
+---
+// Frontmatter-driven article furniture. Empty groups produce no heading or wrapper.
+import type { CollectionEntry } from 'astro:content'
+import Tabs from './Tabs.astro'
+interface Props {
+  data: NonNullable<CollectionEntry<'writing'>['data']['extras']> & {
+    title: string
+    date?: string
+    newsletter?: boolean
+  }
+}
+const { data: d } = Astro.props
+const url = new URL(Astro.url.pathname, Astro.site).href
+const year = d.date?.slice(0, 4) ?? 'n.d.'
+const groups = [
+  ['Mentioned in', d.backlinks],
+  ['Related posts', d.related],
+] as const
+const hasAbout = d.author || d.tags?.length || d.share || groups.some(([, links]) => links?.length)
+const hasCitation = d.cite && d.author
+const hasDetails = hasAbout || hasCitation || d.revisions?.length || d.newsletter
+const hasEndnotes =
+  d.disclosure || d.sources?.length || d.previous || d.next || hasDetails
+---
+
+{hasEndnotes ? (
+  <footer id="afterword">
+    {(d.previous || d.next) && (
+      <nav class="row" aria-label="Adjacent essays">
+        {d.previous && <a href={d.previous.href}>← {d.previous.title}</a>}
+        {d.next && <a href={d.next.href}>{d.next.title} →</a>}
+      </nav>
+    )}
+    {d.sources?.length ? (
+      <section>
+        <small>Sources</small>
+        <ul class="afterword-links">
+          {d.sources.map((link) => <li><a href={link.href}>{link.title}</a></li>)}
+        </ul>
+      </section>
+    ) : null}
+    {d.disclosure && (
+      <aside class="note">
+        <strong class="note-label">AI-assisted · editorial record</strong>
+        {d.disclosure}
+      </aside>
+    )}
+    {hasDetails ? <div class="afterword-details">
+      {hasAbout ? (
+        <details>
+          <summary>About this essay</summary>
+          {d.author && <p>{d.author}</p>}
+          {d.tags?.length ? <small>{d.tags.join('  /  ')}</small> : null}
+          {d.share && (
+            <div class="actions">
+              <clipboard-copy value={url}>Copy link</clipboard-copy>
+              <a href={'mailto:?subject=' + encodeURIComponent(d.title) + '&body=' + encodeURIComponent(url)}>
+                Share by email
+              </a>
+            </div>
+          )}
+          {groups.map(([title, links]) =>
+            links?.length ? (
+              <section>
+                <small>{title}</small>
+                <ul class="afterword-links">
+                  {links.map((link) => <li><a href={link.href}>{link.title}</a></li>)}
+                </ul>
+              </section>
+            ) : null,
+          )}
+        </details>
+      ) : null}
+      {d.revisions?.length ? (
+        <details>
+          <summary>Revision history</summary>
+          {d.revisions.map((r) => (
+            <p>
+              <time datetime={r.date}>{r.date}</time> — {r.text}
+            </p>
+          ))}
+        </details>
+      ) : null}
+      {hasCitation && (
+        <details>
+          <summary>Cite this essay</summary>
+          <Tabs labels={['APA', 'MLA', 'BibTeX']} id="cite">
+            {['APA', 'MLA', 'BibTeX'].map((style, i) => {
+              const citation = [
+                d.author + ' (' + year + '). ' + d.title + '. ' + url,
+                d.author + '. “' + d.title + '.” m-durrani.com, ' + year + ', ' + url + '.',
+                '@misc{north' +
+                  year +
+                  ', author={' +
+                  d.author +
+                  '}, title={' +
+                  d.title +
+                  '}, year={' +
+                  year +
+                  '}, url={' +
+                  url +
+                  '}}',
+              ][i]
+              return (
+                <div slot={style}>
+                  <p>{citation}</p>
+                  <clipboard-copy value={citation}>Copy {style}</clipboard-copy>
+                </div>
+              )
+            })}
+          </Tabs>
+        </details>
+      )}
+      {d.newsletter && (
+        <details>
+          <summary>Newsletter signup demo</summary>
+          <form>
+            <label>
+              Letters from the platform <small>Signup preview · no email is saved</small>
+              <input type="email" required placeholder="you@example.com" />
+            </label>
+            <button class="enhanced">Subscribe</button>
+            <output />
+          </form>
+        </details>
+      )}
+    </div> : null}
+  </footer>
+) : null}
